@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "LittleWorld",
+    "name": "Little World ❤️",
     "slug": "LittleWorld",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,15 +11,36 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FBD3E0",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.akshay.littleworld"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": false, "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#FBD3E0"
+        }
+      ]
+    ],
+    "scheme": "littleworld",
+    "backgroundColor": "#FFF5EE"
   }
 }

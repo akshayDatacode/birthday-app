@@ -1,0 +1,13 @@
+# Netlify config (used when deploying from Git or with the Netlify CLI)
+[build]
+  command = "npx expo export --platform web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Single-page app: every route (e.g. /missions/5) is served by index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
