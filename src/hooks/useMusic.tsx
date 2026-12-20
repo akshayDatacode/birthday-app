@@ -20,7 +20,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const status = useAudioPlayerStatus(player);
   const [enabled, setEnabled] = useState(cfg.music.enabled);
   const holds = useRef(0);
-  const started = useRef(false);
+  const started = useRef(true);
 
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false, interruptionMode: 'mixWithOthers' }).catch(() => {});
