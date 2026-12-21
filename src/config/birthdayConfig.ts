@@ -203,8 +203,8 @@ export const birthdayConfig = {
 
   // Mission 5 riddles (answers are matched case-insensitively; add as many spellings as you like)
   riddles: [
-    { q: 'Main roz subah aata hoon, aapko jagata hoon, par alarm nahi hoon. Main kaun?', answers: ['good morning', 'good morning message', 'akshay', 'message', 'gm'], hint: 'Ek message jo main roz bhejta hoon ☀️' },
-    { q: 'Jitna bhi kha lo, mann nahi bharta. 2 minute ka vaada karti hai, par kabhi time pe nahi banti. Kya hoon main?', answers: ['maggi', 'maggie', 'noodles'], hint: 'Hamari favourite date food 🍜' },
+    { q: 'Main roz subah aata hoon, aapko jagata hoon, par alarm nahi hoon. Main kaun?', answers: ['buggu', 'pati', 'good morning', 'good morning message', 'akshay', 'message', 'gm'], hint: 'Ek message jo main roz bhejta hoon ☀️' },
+    { q: 'Jitna bhi kha lo, mann nahi bharta. Kya hoon main?', answers: ['pizza', 'dosa', 'Dal Bati'], hint: 'Hamari favourite date food 🍛' },
     { q: 'Saal mein ek baar aata hoon, par is baar main sabse special hoon, kyunki main 23 December ko aaya hoon. Main kaun?', answers: ['birthday', 'your birthday', 'aapka birthday', 'bday', 'janamdin'], hint: 'Aaj ka din 🎂' },
   ],
 
@@ -234,7 +234,7 @@ export const birthdayConfig = {
       { emoji: '☕', title: 'Pehli date ki thandi coffee' },
       { emoji: '🌅', title: 'Wo lambi walk' },
       { emoji: '📞', title: 'Raat 2 baje tak ki call' },
-      { emoji: '🍜', title: 'Barish mein Maggi' },
+      { emoji: '🍜', title: 'Thandi mein Maggi' },
     ],
     answer: 2,
     wrong: ['Close! Par usse bhi favourite ek hai 😌', 'Wo bhi pyaari hai… par nahi 🙈', 'Hmm, try again, detective!'],
@@ -260,7 +260,7 @@ export const birthdayConfig = {
     emojiDecoder: [
       { emoji: '☕👫💬⏰', options: ['Coffee date jo kabhi khatam nahi hui', 'Office meeting', 'Breakfast'], answer: 0, right: 'Bilkul! Coffee thandi, baatein garam ☕', wrong: 'Nahi re! Ye hamari never-ending coffee date hai 😅' },
       { emoji: '📱🌙😴❌', options: ['Phone kharab', 'Raat bhar baatein, neend zero', 'Movie night'], answer: 1, right: 'Haan! Sleep is overrated 🌙', wrong: 'Hamari 2 AM calls bhool gayi? 😤' },
-      { emoji: '🍜🌧️🥰', options: ['Barish mein Maggi', 'Restaurant', 'Cooking class'], answer: 0, right: 'Barish + Maggi + aap = perfect 🍜', wrong: 'Ye to hamara signature combo hai! 🌧️' },
+      { emoji: '🍜🌧️🥰', options: ['Pahado mein Garam Maggi', 'Restaurant', 'Cooking class'], answer: 0, right: 'Pahad + Maggi + aap = perfect 🍜', wrong: 'Ye to hamara signature combo hai! 🌧️' },
       { emoji: '😤➡️🍫➡️😊', options: ['Diet plan', 'Gussa → chocolate → smile', 'Shopping'], answer: 1, right: 'Mera secret weapon exposed 🍫', wrong: 'Ye mera gussa-mitao formula hai 😜' },
       { emoji: '🚗🎶🛣️💑', options: ['Traffic jam', 'Long drive with gaane', 'Driving test'], answer: 1, right: 'Window down, volume up 🎶', wrong: 'Long drive, madam! Aapki favourite 🚗' },
       { emoji: '👗⏳⏳⏳😅', options: ['Shopping sale', 'Aapka ready hona', 'Fashion show'], answer: 1, right: 'Haha, aapne khud maan liya 😂', wrong: 'Sach se mat bhaago 😂 Ye aap ready ho rahi ho' },
@@ -779,7 +779,7 @@ export const birthdayConfig = {
     ] as { t: string; m: string; photo?: Img }[],
     knowMe: [
       { q: 'Mera favourite khana?', o: ['Paw Bhaji', 'Pizza', 'Dal Bati', 'Idali'], a: 3 },
-      { q: 'Main sabse zyada kya karta hoon?', o: ['Code', 'Sona', 'Aapko yaad', 'Sab kuch'], a: 3 },
+      { q: 'Main sabse zyada kya karta hoon?', o: ['Code', 'Sona', 'Aapko yaad', 'Sab kuch'], a: 2 },
       { q: 'Mera dream destination?', o: ['Goa', 'Manali', 'Paris', 'Kahin bhi, aapke saath'], a: 3 },
       { q: 'Main kis cheez se darta hoon?', o: ['Cockroach', 'Tumhara gussa', 'Exams', 'Bills'], a: 1 },
       { q: 'Aapko sabse pehle maine kya bola tha?', o: ['Shalu ji', 'Oye', 'Su', 'Yaad nahi 😅'], a: 0 },
