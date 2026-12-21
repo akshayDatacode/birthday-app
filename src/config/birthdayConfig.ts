@@ -18,7 +18,7 @@ import type {
 // ───────────────────────────── 1. WHO & WHEN ─────────────────────────────
 const herName = 'Su';
 const myName = 'Akshay';
-const herPhoto: Img = require('../../assets/images/memories/first-date.jpeg');
+const herPhoto: Img = require('../../assets/images/memories/herPhoto.png');
 
 export const birthdayConfig = {
   herName,
@@ -125,8 +125,8 @@ export const birthdayConfig = {
   // Unlockable photos (from missions and the gift shop)
   secretPhotos: {
     'puzzle-photo': { photo: herPhoto, emoji: '🃏', caption: 'Puzzle complete!', note: 'Saare pieces mil gaye — bilkul waise jaise aapke aane ke baad meri zindagi ke saare pieces mil gaye.' },
-    'hidden-photo': { photo: null, emoji: '🖼️', caption: 'The hidden one', note: 'Ye photo maine sabse chhupa ke rakhi thi. Ab ye aapki hai.' },
-    'memory-box': { photo: null, emoji: '📦', caption: 'From the memory box', note: 'Memory box se nikli ek yaad — jo main kabhi bhoolna nahi chahta.' },
+    'hidden-photo': { photo: require('../../assets/images/memories/temple/11.png'), emoji: '🖼️', caption: 'The hidden one', note: 'Ye photo maine sabse chhupa ke rakhi thi. Ab ye aapki hai.' },
+    'memory-box': { photo: require('../../assets/images/memories/first-date.jpeg'), emoji: '📦', caption: 'From the memory box', note: 'Memory box se nikli ek yaad — jo main kabhi bhoolna nahi chahta.' },
   } as Record<string, SecretPhoto>,
 
   // ─────────────────────────────── 4. QUIZZES ───────────────────────────────
@@ -165,11 +165,18 @@ export const birthdayConfig = {
     ourStoryQuiz: {
       title: 'Our Story Quiz 📖', intro: 'Hamari kahani, aapki yaadein.',
       questions: [
-        { q: 'Hamari pehli date kahan thi?', options: ['Cafe', 'Park', 'Mall', 'Restaurant'], answer: 0 },
-        { q: 'Hamari pehli meeting kaisi thi?', options: ['Filmy', 'Awkward', 'Funny', 'Sab kuch'], answer: 3 },
-        { q: 'Pehli date pe coffee ka kya hua?', options: ['Gir gayi', 'Thandi ho gayi', 'Maine pi li', 'Order hi nahi ki'], answer: 1, reveal: 'Baatein itni thi ki coffee ka khayal hi nahi raha ☕' },
-        { q: 'Hamari pehli selfie kaisi thi?', options: ['Perfect', 'Blurry', 'Ulti', 'Li hi nahi'], answer: 1 },
-        { q: 'Hamara rishta kis cheez pe chalta hai?', options: ['Pyaar', 'Maggi', 'Memes', 'Teeno'], answer: 3 },
+        { q: 'Hamari pehli date kahan thi?', options: ['Cafe', 'Park', 'Temple', 'Restaurant'], answer: 2, reveal: 'Humari kahani Bhagwan ke aashirwad se shuru hui 🙏' },
+        { q: 'Pehli long drive pe kaunsi khaas cheez saath thi?', options: ['Rose', 'Teddy', 'Cake', 'Balloon'], answer: 0, reveal: 'Ek rose, lamba raasta, aur aap 🌹' },
+        { q: 'Mirror selfie mein humara pose kya tha?', options: ['High five', 'Back hug', 'Peace sign', 'Salute'], answer: 1, reveal: 'Meri favourite jagah, aapke paas 🤗' },
+        { q: 'Car wali pictures kis date ki yaad hain?', options: ['Mela date', 'Dosa date', 'Sunflower date', 'Maggi date'], answer: 2, reveal: 'aur dher saari pictures bhi 📸' },
+        { q: 'Humare saare major days kahan se jude hain?', options: ['Mall', 'Movie hall', 'Restaurant', 'Mandir'], answer: 3, reveal: 'Har khaas din, Bhagwan ke saath 🛕' },
+        { q: 'Humari lambi baatein walk pe kiske neeche hoti hain?', options: ['Chaand', 'Chhata', 'Ped', 'Flyover'], answer: 0, reveal: 'Chaand bhi humari baatein sunta hai 🌙' },
+        { q: 'Inmein se humara gift moment kaunsa hai?', options: ['Watch', 'Custom name hanky', 'Perfume', 'Sunglasses'], answer: 1, reveal: 'Chhota sa hanky, bahut saara pyaar 🧣' },
+        { q: 'Princess Day pe kya khaas tha?', options: ['Sash', 'Teddy', 'Crown', 'Chocolate box'], answer: 2, reveal: 'Meri princess, hamesha 👑' },
+        { q: 'Humara jaadu wala gift kaunsa hai?', options: ['Magic mug', 'Wand', 'Snow globe', 'Harry Potter muffler'], answer: 3, reveal: 'Thodi garmahat, thoda magic ⚡' },
+        { q: 'Coffee ke saath humari date mein kya tha?', options: ['Momos', 'Pizza', 'Samosa', 'Pasta'], answer: 0, reveal: 'Ajeeb combo, perfect jodi ☕🥟' },
+        { q: 'Long drive pe humne kaunsi meethi cheez enjoy ki?', options: ['Jalebi', 'Brownie', 'Rasgulla', 'Ice cream'], answer: 1, reveal: 'Brownie meethi, saath usse bhi meetha 🍫' },
+        { q: 'Inmein se kaunsi date humari list mein hai?', options: ['Pizza date', 'Beach date', 'Mela date', 'Movie date'], answer: 2, reveal: 'Jhoole, roshni, aur aapka haath 🎡' },
       ],
       results: [
         { min: 0, text: 'Koi baat nahi — chalo museum ghoom ke aate hain, sab yaad aa jayega 🏛️' },
@@ -182,7 +189,7 @@ export const birthdayConfig = {
       questions: [
         { q: 'Hamara future ghar kaisa hoga?', options: ['Pahadon mein', 'Beach ke paas', 'Sheher mein', 'Jahan aap ho'], answer: 3 },
         { q: 'Sunday ka plan kya hoga?', options: ['Late tak sona', 'Long drive', 'Ghar pe cooking', 'Teeno, same day'], answer: 3 },
-        { q: 'Ghar mein boss kaun hoga?', options: ['Aap', 'Aap', 'Aap', 'Main (joke tha)'], answer: 0, reveal: 'Koi doubt hi nahi tha 👑' },
+        { q: 'Ghar mein boss kaun hoga?', options: ['Su', 'Buggu', 'Apki Ladak Mammy', 'Main (joke tha)'], answer: 0, reveal: 'Koi doubt hi nahi tha 👑' },
         { q: 'Hamari pehli trip saath mein?', options: ['Goa', 'Manali', 'Udaipur', 'Surprise destination'], answer: 3 },
         { q: '50 saal baad hum kya kar rahe honge?', options: ['Ladaai', 'Chai pe gossip', 'Ek dusre ko chidhana', 'Sab, haath pakad ke'], answer: 3 },
       ],
@@ -244,7 +251,7 @@ export const birthdayConfig = {
   ],
 
   // Mission 20: adventure wheel
-  adventures: ['🏔️ Manali', '🏖️ Goa', '🏰 Udaipur', '🌊 Pondicherry', '🌄 Rishikesh', '🚗 Random road trip', '🍜 Food crawl', '🎡 Surprise city'],
+  adventures: ['🏔️ Manali', '🏔️ Ladakh', '🏰 Udaipur', '🌊 Pondicherry', '🌄 Rishikesh', '🚗 Random road trip', '🍜 Food crawl', '🎡 Surprise city'],
 
   // ─────────────────────────────── 5. LOVE ARCADE ───────────────────────────────
   arcadeReward: { xp: 25, coins: 10 }, // given only for the FIRST win of each game
@@ -279,7 +286,7 @@ export const birthdayConfig = {
     },
     memoryPuzzle: {
       pairs: ['☕', '🍜', '🌅', '🎶', '🤳', '💍'],
-      unlockedMemory: { title: 'Unlocked memory: Hamari pehli date ☕', text: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui. Usi din mujhe pata chal gaya tha ki aap "the one" ho ❤️', photo: herPhoto },
+      unlockedMemory: { title: 'Unlocked memory: Hamari Hot Choaclate Date ☕', text: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui. Usi din mujhe pata chal gaya tha ki aap "the one" ho ❤️', photo: herPhoto },
     },
     scratchCards: [
       { emoji: '🌸', reveal: 'Aapki smile meri duniya ka sabse sundar view hai.' },
@@ -332,41 +339,71 @@ export const birthdayConfig = {
     {
       id: 'first-moments', emoji: '🌸', title: 'Our First Moments', tagline: 'Jahan sab shuru hua', colors: ['#FBD3E0', '#F7C6D4'],
       exhibits: [
-        { photo: herPhoto, emoji: '☕', title: 'Hamari pehli date', date: 'Jahan sab shuru hua', description: 'Ek cafe, do coffee, aur ghanton ki baatein.', note: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui ❤️' },
-        { photo: null, emoji: '💬', title: 'Pehla "Hi"', date: 'Day 1', description: 'Ek simple sa "Hi" jo sab kuch badal gaya.', note: 'Kise pata tha do letters itne important ho jayenge 💌' },
-        { photo: null, emoji: '🤳', title: 'Hamari pehli selfie', date: 'Blurry, par perfect', description: 'Photo hili hui thi.', note: 'Par us din mera dil ekdum steady tha — aapke paas 💕' },
+        { photo: require('../../assets/images/memories/firstMoments/29.png'), emoji: '🛕', title: 'Hamari pehli Temple Date', date: 'Jahan sab shuru hua', description: 'Bhagwan ke darshan, aur saath mein aap.', note: 'Us din mandir mein maine bas yahi maanga, ki aap hamesha saath raho 🙏❤️' },
+        { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '🌹', title: 'Pehli Long Drive', date: 'First car date', description: 'Ek rose, lamba raasta, aur dher saare pyaare moments.', note: 'Raasta khatam ho gaya, par dil chahta tha drive chalti rahe 🚗' },
+        { photo: require('../../assets/images/memories/firstMoments/31.png'), emoji: '🤳', title: 'Mirror selfie wala hug', date: 'Picture perfect', description: 'Mirror ke saamne hum dono, aur ek pyaara sa back hug.', note: 'Meri favourite jagah: aapko peeche se hug karte hue 🤗' },
+        { photo: require('../../assets/images/memories/firstMoments/28.png'), emoji: '🤝', title: 'Haathon mein haath', date: 'Ek khaas ehsaas', description: 'Aapka haath mere haath mein, aur dil ko poora sukoon.', note: 'Ye haath maine chhodne ke liye nahi, umar bhar thaamne ke liye pakda hai ❤️' },
       ],
     },
     {
-      id: 'funniest', emoji: '😂', title: 'Our Funniest Memories', tagline: 'Pet dard wali hasi', colors: ['#FFE0B2', '#F8BBD0'],
+      id: 'funniest', emoji: '🍽️', title: 'Our Foodie Dates', tagline: 'Pet bhi khush, dil bhi', colors: ['#FFE0B2', '#F8BBD0'],
       exhibits: [
-        { photo: null, emoji: '🍜', title: 'The Maggi incident', date: 'Ek barish wali shaam', description: 'Maggi mein namak double, hasi triple.', note: 'Aaj bhi wo taste yaad aata hai — aur aapka face bhi 😂' },
-        { photo: null, emoji: '🗺️', title: 'Google Maps ne dhokha diya', date: 'Wo road trip', description: '10 minute ka raasta, 1 ghante ka adventure.', note: 'Raasta bhatak gaye, par saath tha, to sab theek tha 🚗' },
-        { photo: null, emoji: '🙈', title: 'Wrong person ko message', date: 'Never forget', description: 'Ek message, galat chat.', note: 'Us din pata chala aap haste haste ro bhi sakti ho 🤣' },
+        { photo: require('../../assets/images/memories/foodies/21.png'), emoji: '🍜', title: 'Maggi date', date: 'Simple si khushi', description: 'Do minute ki Maggi, ghanton ki yaadein.', note: 'Aapke saath Maggi bhi fine dining lagti hai 💕' },
+        { photo: require('../../assets/images/memories/foodies/26.png'), emoji: '🥞', title: 'Dosa date', date: 'Crispy wali yaad', description: 'Ek dosa, thoda sambhar, aur bahut saari baatein.', note: 'Dosa crispy tha, par aapki smile usse bhi zyada tasty 😋' },
+        { photo: require('../../assets/images/memories/foodies/22.png'), emoji: '🥟', title: 'Coffee Momos date', date: 'Ajeeb par perfect combo', description: 'Garam coffee, garam momos, aur aapka saath.', note: 'Coffee aur momos ki jodi ajeeb sahi, humari jodi to perfect hai ☕' },
+        { photo: require('../../assets/images/memories/foodies/23.png'), emoji: '🍫', title: 'Long Drive aur Brownie', date: 'Meethi si drive', description: 'Khula raasta, ek brownie, aur dher saari masti.', note: 'Brownie meethi thi, par aapke saath wala safar usse bhi meetha 🚗' },
+        { photo: require('../../assets/images/memories/foodies/24.png'), emoji: '🎡', title: 'Mela date', date: 'Rang birangi shaam', description: 'Roshni, jhoole, shor, aur aapka haath mere haath mein.', note: 'Poore mele mein sabse sundar nazara aap thi ✨' },
+        { photo: require('../../assets/images/memories/foodies/25.png'), emoji: '🍫', title: 'Hot Chocolate date', date: 'Garmahat wali shaam', description: 'Ek cup hot chocolate, aur dheemi dheemi baatein.', note: 'Thand bahaana thi, mujhe to bas aapke paas baithna tha 🤎' },
+        { photo: require('../../assets/images/memories/foodies/27.png'), emoji: '🫖', title: 'Long Drive Chai date', date: 'Chai pe safar', description: 'Raaste ke kinare chai, aur baatein bemisaal.', note: 'Manzil ki jaldi kise thi, jab chai aur aap dono saath the 💖' },
       ],
     },
     {
-      id: 'conversations', emoji: '💬', title: 'Our Favourite Conversations', tagline: 'Baatein jo dil mein reh gayi', colors: ['#E4D6F7', '#D1C4E9'],
+      id: 'conversations', emoji: '🛕', title: 'Our Temple Dates', tagline: 'Har khaas din, Bhagwan ke saath', colors: ['#E4D6F7', '#D1C4E9'],
       exhibits: [
-        { photo: null, emoji: '📞', title: 'The 2 AM call', date: 'Ek lambi raat', description: 'Koi topic nahi tha, phir bhi baatein khatam nahi hui.', note: 'Mera favourite podcast: aap 🎧' },
-        { photo: null, emoji: '🌙', title: '"Tum so jao" — "Pehle tum"', date: 'Har raat', description: 'Duniya ki sabse lambi goodbye.', note: 'Aaj bhi koi pehle phone nahi rakhta 😌' },
-        { photo: null, emoji: '💭', title: 'Future ki baatein', date: 'Ek normal din', description: 'Ghar, trips, aur kitni Maggi khayenge.', note: 'Us din laga ki future sach mein bahut sundar hai ✨' },
+        { photo: require('../../assets/images/memories/temple/9.png'), emoji: '💑', title: 'Kismat se mile', date: 'Temple Date #3', description: 'Ek frame mein hum, aur dil mein shukriya.', note: 'Maine dua mein saathi maanga tha, Bhagwan ne aap de diya 💖' },
+        { photo: require('../../assets/images/memories/temple/10.png'), emoji: '🤳', title: 'Hum dono, ek prathna', date: 'Temple Date #1', description: 'Ek simple si selfie, aur dil mein sukoon.', note: 'Bhagwan se bas itna maanga, ki ye saath kabhi na chhoote 🙏' },
+        { photo: require('../../assets/images/memories/temple/11.png'), emoji: '🙏', title: 'Sawariya Ji darshan', date: 'Ek khaas din', description: 'Sawariya Seth ke darshan, haath jude aur dil jude.', note: 'Sawariya ji se bas ek hi arzi: humari jodi salaamat rahe 🌼' },
+        { photo: require('../../assets/images/memories/temple/12.png'), emoji: '😊', title: 'Sukoon wali muskaan', date: 'Temple Date #2', description: 'Aap paas ho, to har pal pavitra lagta hai.', note: 'Aapki ye muskaan umar bhar aise hi bani rahe, yahi meri prarthana hai 🌸' },
+        { photo: require('../../assets/images/memories/temple/13.png'), emoji: '🤝', title: 'Umar bhar ka saath', date: 'Temple Date #4', description: 'Aaj selfie mein saath, kal zindagi bhar saath.', note: 'Sukh ho ya dukh, aapka haath kabhi nahi chhodunga 🤲' },
       ],
     },
     {
-      id: 'things-i-love', emoji: '💖', title: 'Things I Love About You', tagline: 'List bahut lambi hai', colors: ['#F8BBD0', '#F48FB1'],
+      id: 'things-i-love', emoji: '👀', title: 'Aankhon Aankhon Mein', tagline: 'Jab nazrein baat karti hain', colors: ['#F8BBD0', '#F48FB1'],
       exhibits: [
-        { photo: herPhoto, emoji: '😊', title: 'Your smile', date: 'Every single day', description: 'Duniya ki sabse sundar cheez.', note: 'Aapki smile meri bad days ki dawai hai 💊' },
-        { photo: null, emoji: '🫶', title: 'Your kindness', date: 'Always', description: 'Aap sabka itna khayal rakhti ho.', note: 'Aur meri baari mein to double 🥰' },
-        { photo: null, emoji: '😤', title: 'Your cute gussa', date: 'Kabhi kabhi (aksar)', description: 'Naak laal, aankhein badi.', note: 'Darr bhi lagta hai, pyaar bhi aata hai 😅' },
+        { photo: herPhoto, emoji: '😍', title: 'Wo pehli nazar wali pic', date: 'Eye contact #1', description: 'Aapne dekha, aur main dekhta hi reh gaya.', note: 'In aankhon mein kho jaana meri favourite aadat hai 💖' },
+        { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '🥰', title: 'Bina bole sab kuch', date: 'Eye contact #2', description: 'Na koi shabd, na koi pose, bas hum.', note: 'Jo main keh nahi pata, wo aap aankhon se padh leti ho 💌' },
+        { photo: require('../../assets/images/memories/ankhome/4.png'), emoji: '🫶', title: 'Nazrein hati hi nahi', date: 'Eye contact #3', description: 'Camera saamne tha, par dhyaan sirf aap par.', note: 'Aaj bhi aapko aise hi dekhta rehna chahta hoon, hamesha 👑' },
+        { photo: require('../../assets/images/memories/ankhome/3.png'), emoji: '✨', title: 'Waqt tham sa gaya', date: 'Eye contact #4', description: 'Ek nazar mili, aur duniya ruk gayi.', note: 'Aapki aankhon mein dekhun to ghadi bhi chalna bhool jaati hai 🕰️' },
+        { photo: require('../../assets/images/memories/ankhome/5.png'), emoji: '🌊', title: 'Gehri si aankhein', date: 'Eye contact #5', description: 'Doobne ka dar nahi, bas dekhte rehne ka mann.', note: 'Tairna aata bhi ho, to aapki aankhon mein doobna hi pasand karunga 💞' },
+        { photo: require('../../assets/images/memories/ankhome/7.png'), emoji: '🤫', title: 'Khamoshi wali baatein', date: 'Eye contact #6', description: 'Lab chup the, aankhein sab keh rahi thi.', note: 'Humari sabse pyaari baatein wahi hain jo kabhi boli hi nahi gayi 💌' },
+        { photo: require('../../assets/images/memories/ankhome/6.png'), emoji: '🏡', title: 'Meri poori duniya', date: 'Eye contact #7', description: 'Ek chehra, do aankhein, aur mera sukoon.', note: 'Log ghar dhoondhte hain, mujhe to aapki aankhon mein mil gaya ❤️' },
+      ],
+    },
+    {
+      id: 'moon-walks', emoji: '🌙', title: 'Chaand Ke Neeche', tagline: 'Lambi walk, lambi baatein', colors: ['#C5CAE9', '#D1C4E9'],
+      exhibits: [
+        { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🚶', title: 'Long walk under the moon', date: 'Ek chaandni raat', description: 'Dheere dheere kadam aur khatam na hone wali baatein.', note: 'Chaand saath chal raha tha, par meri nazar sirf aap par thi 🌕' },
+        { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '💬', title: 'Dil ki baatein', date: 'Raat ke musafir', description: 'Kuch purani yaadein, kuch aane wale sapne.', note: 'Aapse baat karte karte waqt ka pata hi nahi chalta 🕰️' },
+        { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🤝', title: 'Haath mein haath', date: 'Har walk pe', description: 'Raasta koi bhi ho, saath aapka.', note: 'Bas ek aur round, ye bahana main hamesha dhoondhta rahunga 😌' },
+      ],
+    },
+    {
+      id: 'gifts', emoji: '🎁', title: 'Our Gift Moments', tagline: 'Chhote tohfe, badi khushiyan', colors: ['#FFCDD2', '#F8BBD0'],
+      exhibits: [
+        { photo: require('../../assets/images/memories/gifts/15.png'), emoji: '🧣', title: 'Naam wala hanky', date: 'Gift #1', description: 'Ek chhota sa hanky, jis par likha ek khaas naam.', note: 'Kapda chhota hai, par har dhaage mein pyaar bahut bada hai 🧵' },
+        { photo: require('../../assets/images/memories/gifts/16.png'), emoji: '💌', title: 'Birthday card aur phool', date: 'Birthday special', description: 'Ek card, kuch phool, aur dher saari duayein.', note: 'Phool murjha bhi jayein, card ke ehsaas hamesha taaza rahenge 🌸' },
+        { photo: require('../../assets/images/memories/gifts/17.png'), emoji: '⚡', title: 'Harry Potter muffler', date: 'Thodi si magic', description: 'Ek muffler, jismein garmahat bhi aur jaadu bhi.', note: 'Koi spell nahi aata mujhe, phir bhi humari kahani magical hai 🪄' },
+        { photo: require('../../assets/images/memories/gifts/18.png'), emoji: '🧸', title: 'Children’s Day gift', date: '14 November', description: 'Andar ke bachche ke liye ek pyaara sa tohfa.', note: 'Aapka bachpana hamesha aise hi salaamat rahe, main sambhaal ke rakhunga 🍭' },
+        { photo: require('../../assets/images/memories/gifts/19.png'), emoji: '👑', title: 'Princess ka crown', date: 'Princess Day', description: 'Meri princess ke liye ek pyaara sa crown.', note: 'Crown to bas ek din pehna, par mere dil pe raaj aap roz karti ho 💖' },
+        { photo: require('../../assets/images/memories/gifts/20.png'), emoji: '🌹', title: 'Long drive wala phool', date: 'Raaste ki yaad', description: 'Khula raasta, saath aapka, aur haath mein ek phool.', note: 'Wo phool sirf ek bahana tha, asli baat to aapki muskaan dekhni thi 🚗' },
       ],
     },
     {
       id: 'future-dreams', emoji: '🌠', title: 'Our Future Dreams', tagline: 'Jo abhi aana baaki hai', colors: ['#D1C4E9', '#B39DDB'],
       exhibits: [
-        { photo: null, emoji: '🏡', title: 'Hamara ghar', date: 'Coming soon', description: 'Ek balcony, do kursiyaan, chai.', note: 'Aur ek corner sirf aapki plants ke liye 🪴' },
-        { photo: null, emoji: '✈️', title: 'Duniya ghoomna', date: 'One trip at a time', description: 'Pahad, samundar, aur naye shehar.', note: 'Passport pe stamps, dil pe yaadein 🌍' },
-        { photo: null, emoji: '👵👴', title: 'Budhape mein bhi', date: 'Forever', description: 'Haath pakad ke walk.', note: 'Aur tab bhi main aapko "Princess" hi bulaunga 👑' },
+        { photo: null, emoji: '🛕', title: 'Aur bahut saari Temple Dates', date: 'Forever', description: 'Har khushi mein, saath mein darshan.', note: 'Agli baar bhi Bhagwan ke saamne aapka haath mere haath mein hoga 🙏' },
+        { photo: null, emoji: '🛣️', title: 'Lambi Long Drives', date: 'Coming soon', description: 'Naye raaste, purane gaane, aur ek rose.', note: 'Driver main, aur meri favourite passenger hamesha aap 🌹' },
+        { photo: null, emoji: '🏡', title: 'Hamara ghar', date: 'One day', description: 'Ek chhota sa mandir, do kursiyaan, aur chai.', note: 'Aur raat ko Maggi, bilkul humare style mein 🍜' },
       ],
     },
   ] as MuseumRoom[],
@@ -700,11 +737,10 @@ export const birthdayConfig = {
     letter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}`,
     message: `23 December is your birthday, but honestly, the biggest gift is that I get to be a part of your life.\n\nI don't promise a perfect love story, but I promise to keep making our story beautiful, one memory at a time.\n\nThank you for being you.\n\nHappy Birthday, my favourite human. ❤️`,
     gallery: [
-      { photo: herPhoto, emoji: '☕', caption: 'Where it began' },
-      { photo: null, emoji: '🤳', caption: 'Our blurry first selfie' },
-      { photo: null, emoji: '🌅', caption: 'That long walk' },
-      { photo: null, emoji: '💍', caption: 'The best yes' },
-      { photo: null, emoji: '♾️', caption: 'Forever starts now' },
+      { photo: require('../../assets/images/memories/temple/9.png'), emoji: '☕', caption: 'Where it began' },
+      { photo: require('../../assets/images/memories/foodies/27.png'), emoji: '🤳', caption: 'Our blurry selfie' },
+      { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '🌅', caption: 'That long walk' },
+      { photo: require('../../assets/images/memories/firstMoments/30.png'), emoji: '♾️', caption: 'Forever starts now' },
     ] as { photo: Img; emoji: string; caption: string }[],
     // 🔒 Revealed by the "ONE LAST SURPRISE" button — write your own hidden message here
     oneLastSurprise: 'Birthday toh har saal aayega, par aapke saath har saal celebrate karna meri favourite wish hai. Ab phone rakho aur darwaze ki taraf dekho… 🚪❤️',
@@ -724,11 +760,11 @@ export const birthdayConfig = {
     loveLevels: ['', 'Pehli nazar 🌸', 'Meetha sa pyaar 🍰', 'Dil ki baatein 💌', 'Deewanapan 💞', 'Forever yours ♾️❤️'],
     memoriesTitle: 'Hamari Yaadein 📸',
     memories: [
-      { photo: null, emoji: '☕', caption: 'Hamari pehli date', date: 'Jahan sab shuru hua', note: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui ❤️' },
-      { photo: null, emoji: '🌅', caption: 'Wo lambi walk', date: 'Ek shaam, sirf hum dono', note: 'Sunset bhi sundar tha, par main to sirf aapko dekh raha tha 🌸' },
-      { photo: null, emoji: '🤳', caption: 'Hamari pehli selfie', date: 'Blurry, par perfect', note: 'Photo hili hui thi, par us din mera dil ekdum steady tha — aapke paas 💕' },
-      { photo: null, emoji: '🎶', caption: 'Hamara gaana', date: 'Har baar repeat pe', note: 'Ab har gaane mein aap hi sunai deti ho 🎵' },
-      { photo: null, emoji: '💑', caption: 'Aap aur main', date: 'Aaj, kal, hamesha', note: 'Ye toh bas shuruaat hai, meri jaan. Aur bhi bahut saari yaadein banani hain ♾️' },
+      { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '☕', caption: 'Hamari pehli date', date: 'Jahan sab shuru hua', note: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui ❤️' },
+      { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🌅', caption: 'Wo lambi walk', date: 'Ek shaam, sirf hum dono', note: 'Sunset bhi sundar tha, par main to sirf aapko dekh raha tha 🌸' },
+      { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '🤳', caption: 'Hamari pehli selfie', date: 'Blurry, par perfect', note: 'Photo hili hui thi, par us din mera dil ekdum steady tha — aapke paas 💕' },
+      { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🎶', caption: 'Hamara gaana', date: 'Har baar repeat pe', note: 'Ab har gaane mein aap hi sunai deti ho 🎵' },
+      { photo: herPhoto, emoji: '💑', caption: 'Aap aur main', date: 'Aaj, kal, hamesha', note: 'Ye toh bas shuruaat hai, meri jaan. Aur bhi bahut saari yaadein banani hain ♾️' },
     ] as { photo: Img; emoji: string; caption: string; date: string; note: string }[],
     welcomeTitle: 'Happy Birthday, Meri Pyari Su❤️',
     cakeMessage: 'Aaj ka din special hai, kyunki aaj meri duniya ki sabse special girl ka birthday hai!',
