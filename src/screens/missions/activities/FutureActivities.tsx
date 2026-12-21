@@ -210,21 +210,22 @@ export function GoldenScratchActivity({ onComplete }: ActivityProps) {
 export function FinaleActivity({ onComplete }: ActivityProps) {
   const [lit, setLit] = useState<number[]>([]);
   const [wished, setWished] = useState(false);
-  const all = lit.length >= 23;
+  const all = lit.length >= 30;
   const light = (i: number) => { if (lit.includes(i)) return; haptic.light(); setLit(l => [...l, i]); };
   return (
     <View style={{ gap: 16, alignItems: 'center' }}>
-      <Txt variant="h2" center>{all ? 'Now close your eyes and make a wish…' : 'Light all 23 candles'}</Txt>
+      <Txt variant="h2" center>{all ? 'Now close your eyes and make a wish…' : 'Light all 30 candles'}</Txt>
       <View style={s.candles}>
-        {Array.from({ length: 23 }, (_, i) => (
+        {Array.from({ length: 30 }, (_, i) => (
           <PressableScale key={i} silent onPress={() => light(i)} style={s.candle} testID={`candle-${i}`}>
             <Txt style={{ fontSize: 18, opacity: lit.includes(i) ? 1 : 0.25 }}>{lit.includes(i) ? '🔥' : '•'}</Txt>
             <View style={[s.stick, { backgroundColor: i % 3 === 0 ? colors.lilac : i % 3 === 1 ? colors.pink : colors.roseGoldLight }]} />
+            <Txt style={{ fontSize: 18, opacity: lit.includes(i) ? 1 : 0.25 }}>{i+1}</Txt>
           </PressableScale>
         ))}
       </View>
       <View style={s.cake}><Txt variant="title" color={colors.cream}>🎂 Happy Birthday {cfg.herName} 🎂</Txt></View>
-      <Txt variant="title">{lit.length}/23 candles</Txt>
+      <Txt variant="title">{lit.length}/30 candles</Txt>
       {all && !wished && (
         <Animated.View entering={FadeIn} style={{ alignSelf: 'stretch' }}>
           <HoldButton gold ms={2500} label="Hold & make a wish 🌠" doneLabel="Wish sent to the stars ✨" onComplete={() => { setWished(true); setTimeout(onComplete, 900); }} testID="hold" />

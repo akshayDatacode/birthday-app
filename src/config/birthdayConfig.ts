@@ -107,7 +107,7 @@ export const birthdayConfig = {
     { id: 20, category: 'future', emoji: '🗺️', title: 'Choose Our Next Adventure', description: 'Wheel ghumao. Kismat batayegi hum agla kahan jaayenge.', xp: 100, coins: 20, activity: { kind: 'adventureWheel' }, surprise: { type: 'note', title: 'Bags pack karo', text: 'Wheel ne bol diya, ab mana nahi kar sakte. Adventure loading… 🧳' } },
     { id: 21, category: 'future', emoji: '🔮', title: 'Future Dreams Quiz', description: 'Hamara future kaisa dikhta hai? Aapke hisaab se.', xp: 100, coins: 20, activity: { kind: 'quiz', quiz: 'futureDreamsQuiz' }, surprise: { type: 'letter', id: 'future-letter' } },
     { id: 22, category: 'future', emoji: '🎫', title: 'Unlock the Golden Ticket', description: 'Sone ka card scratch karo. Kuch bada chhupa hai.', xp: 150, coins: 40, activity: { kind: 'goldenScratch' }, surprise: { type: 'note', title: 'The golden key 🗝️', text: 'Aapko Golden Key mil gayi! Gift Shop mein Golden Ticket aapka intezaar kar raha hai — ek asli surprise, sirf aapke liye 🎫' } },
-    { id: 23, category: 'future', emoji: '🎂', title: 'The Final Birthday Mission', description: '23 candles jalao, wish maango, aur aakhri surprise kholo.', xp: 300, coins: 50, activity: { kind: 'finale' }, surprise: { type: 'note', title: 'Mission 23 complete', text: '23 surprises, ek love story. Aur ye story abhi bas shuru hui hai ❤️' } },
+    { id: 23, category: 'future', emoji: '🎂', title: 'The Final Birthday Mission', description: '30 candles jalao, wish maango, aur aakhri surprise kholo.', xp: 300, coins: 50, activity: { kind: 'finale' }, surprise: { type: 'note', title: 'Mission 23 complete', text: '23 surprises, ek love story. Aur ye story abhi bas shuru hui hai ❤️' } },
   ] as Mission[],
 
   // Unlockable letters (from missions, the secret code and the gift shop)
@@ -134,7 +134,7 @@ export const birthdayConfig = {
     guessMyAnswer: {
       title: 'Guess My Answer 🙋‍♂️', intro: 'Main kya bolunga? Guess karo!',
       questions: [
-        { q: 'Mera favourite khana?', options: ['Biryani', 'Pizza', 'Dal chawal', 'Maggi'], answer: 0, reveal: 'Biryani is love. (Aapke baad 😜)' },
+        { q: 'Mera favourite khana?', options: ['Paw Bhaji', 'Pizza', 'Dal Bati', 'Idali'], answer: 2, reveal: 'Dal Bati is love. (Aapke baad 😜)' },
         { q: 'Main sabse zyada kya karta hoon?', options: ['Code', 'Sona', 'Aapko yaad', 'Sab kuch'], answer: 3 },
         { q: 'Mera dream destination?', options: ['Goa', 'Manali', 'Paris', 'Kahin bhi, aapke saath'], answer: 3 },
         { q: 'Main kis cheez se darta hoon?', options: ['Cockroach', 'Aapka gussa', 'Exams', 'Bills'], answer: 1, reveal: 'Sach mein. Cockroach se bhi zyada 😅' },
@@ -230,14 +230,14 @@ export const birthdayConfig = {
   favouriteMemory: {
     question: 'In yaadon mein se meri sabse favourite kaunsi hai?',
     options: [
-      { emoji: '☕', title: 'Pehli date ki thandi coffee' },
-      { emoji: '🌅', title: 'Wo lambi walk' },
-      { emoji: '📞', title: 'Raat 2 baje tak ki call' },
+      { emoji: '💞', title: 'Pehli date ki long drive' },
+      { emoji: '❄️', title: 'Ground ki wo lambi walk, wo chand ki rat' },
+      { emoji: '📞', title: 'Subh 4 baje tak ki call' },
       { emoji: '🍜', title: 'Thandi mein Maggi' },
     ],
-    answer: 2,
+    answer: 1,
     wrong: ['Close! Par usse bhi favourite ek hai 😌', 'Wo bhi pyaari hai… par nahi 🙈', 'Hmm, try again, detective!'],
-    reveal: 'Raat 2 baje tak ki wo call — jab hum bina kisi topic ke ghanton baat karte rahe aur phir bhi baatein khatam nahi hui 📞❤️',
+    reveal: 'Raat 4 baje tak ki wo call — jab hum bina kisi topic ke ghanton baat karte rahe aur phir bhi baatein khatam nahi hui 📞❤️',
   },
 
   // Mission 18: dream date builder
@@ -410,11 +410,10 @@ export const birthdayConfig = {
   // Mission 14: relationship timeline (in order)
   timeline: [
     { date: 'Chapter 1', emoji: '👋', title: 'Pehli mulaqat', text: 'Ek "Hi" se shuru hua sab. Kise pata tha ye "Hi" forever ban jayega.' },
-    { date: 'Chapter 2', emoji: '☕', title: 'Pehli date', text: 'Coffee thandi, baatein garam, aur dil — gaya kaam se.' },
+    { date: 'Chapter 2', emoji: '☕', title: 'Pehli date', text: 'Long Drive, Nervous Bate, Rose, Temple, aur dil — gaya kaam se.' },
     { date: 'Chapter 3', emoji: '📞', title: 'Raat bhar ki calls', text: 'Neend ki kurbaani, par worth it.' },
     { date: 'Chapter 4', emoji: '💘', title: '"I love you"', text: 'Teen words, ek dhadakta dil, aur aapka "me too" 🥹' },
-    { date: 'Chapter 5', emoji: '💍', title: 'Engaged!', text: 'Aapne haan bola. Meri zindagi ka sabse best "yes".' },
-    { date: 'Chapter 6', emoji: '🎂', title: 'Aapka birthday', text: 'Aaj. 23 December. Aur ye app — aapke liye ek chhoti si duniya.' },
+    { date: 'Chapter 5', emoji: '🎂', title: 'Aapka birthday', text: 'Aaj. 23 December. Aur ye app — aapke liye ek chhoti si duniya.' },
     { date: 'Next chapter', emoji: '♾️', title: 'Forever', text: 'Isko hum saath likhenge. Page by page.' },
   ] as { date: string; emoji: string; title: string; text: string }[],
 
@@ -730,7 +729,7 @@ export const birthdayConfig = {
   // ──────────────────────────── 15. FINAL SURPRISE ────────────────────────────
   finalSurprise: {
     // played in the final surprise (any local file); falls back to the main music
-    music: null as number | null,
+    music: require('../../assets/audio/TeresangYara.mp3') as number | null,
     // your personal voice message for the final reveal (record & add, see VOICE BOX above)
     voiceMessage: null as number | null,
     letter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}❤️ (Buggu)`,
@@ -759,7 +758,7 @@ export const birthdayConfig = {
     loveLevels: ['', 'Pehli nazar 🌸', 'Meetha sa pyaar 🍰', 'Dil ki baatein 💌', 'Deewanapan 💞', 'Forever yours ♾️❤️'],
     memoriesTitle: 'Hamari Yaadein 📸',
     memories: [
-      { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '☕', caption: 'Hamari pehli date', date: 'Jahan sab shuru hua', note: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui ❤️' },
+      { photo: require('../../assets/images/memories/temple/9.png'), emoji: '☕', caption: 'Hamari pehli date', date: 'Jahan sab shuru hua', note: 'Wo din jab coffee thandi ho gayi, par baatein khatam hi nahi hui ❤️' },
       { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🌅', caption: 'Wo lambi walk', date: 'Ek shaam, sirf hum dono', note: 'Sunset bhi sundar tha, par main to sirf aapko dekh raha tha 🌸' },
       { photo: require('../../assets/images/memories/ankhome/2.png'), emoji: '🤳', caption: 'Hamari pehli selfie', date: 'Blurry, par perfect', note: 'Photo hili hui thi, par us din mera dil ekdum steady tha — aapke paas 💕' },
       { photo: require('../../assets/images/memories/moonwalk/14.png'), emoji: '🎶', caption: 'Hamara gaana', date: 'Har baar repeat pe', note: 'Ab har gaane mein aap hi sunai deti ho 🎵' },
@@ -777,7 +776,7 @@ export const birthdayConfig = {
       { t: 'Open when you need motivation 💪', m: 'aap jo bhi karti ho, kamaal karti ho. Aur jab thak jao, yaad rakhna ek banda hai jo aapke liye taali bajane ko hamesha ready hai 👏' },
     ] as { t: string; m: string; photo?: Img }[],
     knowMe: [
-      { q: 'Mera favourite khana?', o: ['Paw Bhaji', 'Pizza', 'Dal Bati', 'Idali'], a: 3 },
+      { q: 'Mera favourite khana?', o: ['Paw Bhaji', 'Pizza', 'Dal Bati', 'Idali'], a: 2 },
       { q: 'Main sabse zyada kya karta hoon?', o: ['Code', 'Sona', 'Aapko yaad', 'Sab kuch'], a: 2 },
       { q: 'Mera dream destination?', o: ['Goa', 'Manali', 'Paris', 'Kahin bhi, aapke saath'], a: 3 },
       { q: 'Main kis cheez se darta hoon?', o: ['Cockroach', 'Tumhara gussa', 'Exams', 'Bills'], a: 1 },

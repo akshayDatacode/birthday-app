@@ -191,7 +191,7 @@ export default function ClassicJourney() {
     {out.length < cfg.candles ? <Txt>Candles pe tap karke phoonk maro! 🌬️</Txt> : <><Txt midiumBig script>{cfg.cakeMessage}</Txt><Btn label="Aage chalo 💌" onPress={() => done(2)} /></>}</Card>;
   else if (s === 3) body = <Card><Txt big script>Love Letters ({p.l.length}/5)</Txt>{open >= 0 ? <><View style={st.paper}>{(cfg.letters[open] as any).photo && <View style={{ alignSelf: 'center', transform: [{ rotate: '-3deg' }] }}><View style={st.mini}><Photo src={(cfg.letters[open] as any).photo} size={150} /></View></View>}<Text style={st.t2}>{cfg.letters[open].t}</Text><Text style={st.letter}>{cfg.letters[open].m}</Text><Text style={st.sig}>— {cfg.me} ❤️</Text></View><Btn label="Band karo 💌" onPress={() => setOpen(-1)} /></> : cfg.letters.map((l, k) => <Btn key={k} label={(p.l.includes(k) ? '💌 ' : '✉️ ') + l.t} onPress={() => { setOpen(k); if (!p.l.includes(k)) save({ ...p, l: [...p.l, k] }); }} />)}<Btn off={p.l.length < 5} label="Continue 🎮" onPress={() => done(3)} /></Card>;
   else if (s === 4) body = <Games p={p} save={save} back={() => done(4)} g={g} setG={setG} />;
-  else body = <ScrollView style={{ width: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ alignItems: 'center', gap: 16, paddingVertical: 10 }}><Memories /><Card><Typewriter text={cfg.finalLetter} style={st.letter} /></Card><Pulse><Text style={st.iluv}>I LOVE YOU ❤️</Text></Pulse>{fin ? <Fade><Card><Txt big script>{cfg.lastSurprise}</Txt></Card></Fade> : <Btn label="One Last Surprise 🎁" onPress={() => { Haptics.notificationAsync().catch(() => { }); setFin(true); }} />}</ScrollView>;
+  else body = <View style={{ width: '100%', alignItems: 'center', gap: 16, paddingVertical: 10 }}><Memories /><Card><Typewriter text={cfg.finalLetter} style={st.letter} /></Card><Pulse><Text style={st.iluv}>I LOVE YOU ❤️</Text></Pulse>{fin ? <Fade><Card><Txt big script>{cfg.lastSurprise}</Txt></Card></Fade> : <Btn label="One Last Surprise 🎁" onPress={() => { Haptics.notificationAsync().catch(() => { }); setFin(true); }} />}</View>;
 
   return <Mood.Provider value={lvl}><MoodBg lvl={lvl} inset={insets.top}><StatusBar barStyle="dark-content" />
     <Twinkle />
@@ -205,12 +205,13 @@ export default function ClassicJourney() {
       <T onPress={toggle}><Text style={{ fontSize: 20 }}>{mute ? '🔇' : '🎵'}</Text></T></View>
     {!!cfg.loveLevels[lvl] && <Fade key={'lv' + lvl}><Text style={st.level}>Love level: {cfg.loveLevels[lvl]}</Text></Fade>}
     {s > 0 && <Fade key={'bk' + s}><View style={st.backRow}><T onPress={back} activeOpacity={0.8} hitSlop={10}><BlurView intensity={40} tint="light" style={st.backBtn}><Text style={st.backIc}>‹</Text><Text style={st.backT}>{open >= 0 || (s === 4 && g) ? 'Back' : 'Steps'}</Text></BlurView></T></View></Fade>}
-    <View style={st.center}><Fade key={s + '-' + open + '-' + g}>{body}</Fade></View></MoodBg></Mood.Provider>;
+    <ScrollView key={'scroll-' + s + '-' + open + '-' + g} style={{ flex: 1 }} contentContainerStyle={[st.center, { paddingBottom: insets.bottom + 24 }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"><Fade key={s + '-' + open + '-' + g}>{body}</Fade></ScrollView></MoodBg></Mood.Provider>;
 }
 
 const st = StyleSheet.create({
   root: { flex: 1, paddingTop: 44 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },
+  // flexGrow (not flex) so short steps stay centred and tall steps scroll
+  center: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },
   backRow: { width: '100%', paddingHorizontal: 16, marginTop: 10, alignItems: 'flex-start' },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 10, paddingRight: 14, paddingVertical: 6, borderRadius: 20, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)' },
   backIc: { fontSize: 24, lineHeight: 28, color: C.wine, fontWeight: '600', marginTop: -3 },
