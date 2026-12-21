@@ -37,8 +37,8 @@ export const birthdayConfig = {
     title: 'Welcome to Our Little World, Su❤️',
     subtitle: 'Today, the world revolves around you. Explore, play, laugh and discover all the little surprises I created for you.',
     birthdayToday: "It's YOUR day today! 🎂 Happy Birthday, meri jaan!",
-    countdown: (days: number) => (days === 1 ? 'Kal aapka birthday hai! 1 day to go 🎉' : `${days} days to your birthday 🎀`),
-    afterBirthday: 'Birthday khatam? Kabhi nahi. Ye duniya hamesha aapki hai 💞',
+    countdown: (days: number) => (days === 0 ? 'Aaj aapka birthday hai meri Jaan 🎉' : `Kal Apka birthday he Su🎀`),
+    afterBirthday: 'Birthday khatam? Kabhi nahi. Meri Ye banai duniya hamesha aapni hai 💞',
   },
 
   // XP levels (shown on the dashboard)
@@ -219,12 +219,12 @@ export const birthdayConfig = {
   secretHeart: {
     title: 'The Secret Heart 💗',
     clues: [
-      'Digit 1: Aapke birthday ki date ka pehla digit 🎂',
-      'Digit 2: Aapke birthday ki date ka doosra digit 🎈',
-      'Digit 3: Mahina — December ka pehla digit 📅',
-      'Digit 4: December ka doosra digit ✨',
+      'Digit 1-2: Aapke birthday ki date DD 🎂',
+      'Digit 2-3: Mere birthday ki date DD 🎈',
+      'Digit 4-5: Mahina — December ka digit 📅',
+      'Digit 6-7-8-9: Apka birth year ✨',
     ],
-    code: '2312',
+    code: '2325121996',
   },
 
   // Mission 15: which memory is my favourite?
@@ -245,7 +245,7 @@ export const birthdayConfig = {
   dreamDate: [
     { step: 'Kahan?', options: ['🏔️ Pahadon mein', '🏖️ Beach pe', '🌃 Rooftop cafe', '🏡 Ghar pe, cozy'] },
     { step: 'Kab?', options: ['🌅 Sunrise', '☀️ Lazy afternoon', '🌇 Sunset', '🌙 Taaron ke neeche'] },
-    { step: 'Kya khayenge?', options: ['🍜 Maggi (obviously)', '🍕 Pizza', '🍛 Biryani', '🍰 Sirf dessert'] },
+    { step: 'Kya khayenge?', options: ['🍛 Dosa (obviously)', '🍕 Pizza', '🍛 Biryani', '🍰 Sirf dessert'] },
     { step: 'Kya karenge?', options: ['🎶 Purane gaane', '🎬 Movie marathon', '📸 Photoshoot', '🗣️ Bas baatein'] },
     { step: 'Mood?', options: ['💃 Filmy', '😌 Peaceful', '😂 Pagalpan', '💞 Full romantic'] },
   ],
@@ -293,7 +293,7 @@ export const birthdayConfig = {
       { emoji: '🎟️', reveal: 'Coupon: Ek free head massage. Valid forever 💆‍♀️' },
       { emoji: '💌', reveal: 'Aap meri zindagi ki sabse achhi khabar ho.' },
       { emoji: '🍫', reveal: 'Coupon: Unlimited chocolates on demand 🍫' },
-      { emoji: '👑', reveal: 'Aap sirf meri princess nahi, meri poori kingdom ho.' },
+      { emoji: '👑', reveal: 'Aap sirf meri princess nahi, mera poora kingdom ho.' },
       { emoji: '🎁', reveal: 'Surprise: Agli date ka plan aap banaogi, bill main bharunga 💸' },
     ],
     loveWheel: [
@@ -320,11 +320,11 @@ export const birthdayConfig = {
     thisOrThat: [
       { a: '☕ Coffee', b: '🫖 Chai', mine: 'b' },
       { a: '🏔️ Mountains', b: '🏖️ Beach', mine: 'a' },
-      { a: '🍕 Pizza', b: '🍜 Maggi', mine: 'b' },
+      { a: '🍕 Pizza', b: '🍜 Dosa', mine: 'b' },
       { a: '🎬 Movie', b: '🚗 Long Drive', mine: 'b' },
       { a: '🌅 Sunrise', b: '🌇 Sunset', mine: 'b' },
       { a: '📞 Call', b: '💬 Chat', mine: 'a' },
-      { a: '🌧️ Barish', b: '❄️ Sardi', mine: 'a' },
+      { a: '🌧️ Barish', b: '❄️ Sardi', mine: 'b' },
       { a: '🐶 Dog', b: '🐱 Cat', mine: 'a' },
     ] as { a: string; b: string; mine: 'a' | 'b' }[],
     thisOrThatResults: [
@@ -438,7 +438,7 @@ export const birthdayConfig = {
     'I love your honesty, even when it hurts my ego.',
     'I love that you laugh at my bad jokes.',
     'I love the way you get excited about food.',
-    'I love your Maggi obsession.',
+    'I love your Dosa obsession.',
     'I love how you make me want to be a better person.',
     'I love your voice on the phone.',
     'I love the way you say "pagal".',
@@ -473,7 +473,7 @@ export const birthdayConfig = {
     'I love your kindness to strangers.',
     'I love your love for your family.',
     'I love the way you make plans.',
-    'I love that you cancel plans for Maggi.',
+    'I love that you cancel plans for Chai.',
     'I love how you think out loud.',
     'I love your ideas.',
     'I love your curiosity.',
@@ -519,7 +519,7 @@ export const birthdayConfig = {
     'I love you on your best days and your worst days.',
     'I love that I get to celebrate your birthday.',
     'I love that you are you.',
-    'I love you more than Maggi. And that is saying something.',
+    'I love you more than Chai. And that is saying something.',
     'I love you — and there is no 101st reason needed.',
   ],
 
@@ -566,7 +566,7 @@ export const birthdayConfig = {
     { type: 'love', text: 'Ghar wo nahi jahan deewarein hon. Ghar wo hai jahan aap ho 🏡' },
     { type: 'love', text: 'Aap meri duaon ka jawab ho 🙏' },
     { type: 'memory', text: 'Yaad hai pehli date pe coffee thandi ho gayi thi? Main aaj bhi wo din replay karta hoon ☕' },
-    { type: 'memory', text: 'Wo barish wali Maggi yaad hai? Namak zyada tha, par pyaar usse bhi zyada 🍜' },
+    { type: 'memory', text: 'Wo thandi wali Maggi yaad hai? Mithi zyada thai, par pyaar usse bhi zyada 🍜' },
     { type: 'memory', text: 'Raat 2 baje ki wo call — jab humne "bas 5 minute aur" 10 baar bola 📞' },
     { type: 'memory', text: 'Hamari pehli blurry selfie. Aaj bhi meri favourite photo hai 🤳' },
     { type: 'memory', text: 'Wo din jab aapne pehli baar "pagal" bola tha. Us din se main officially pagal hoon 🙈' },
@@ -589,7 +589,7 @@ export const birthdayConfig = {
 
   // ──────────────────────────── 10. FORTUNE TELLER ────────────────────────────
   fortunes: [
-    'Your future contains unlimited Maggi dates.',
+    'Your future contains unlimited Dosa dates.',
     'Warning: One particular person will keep annoying you forever.',
     'Your upcoming days are predicted to contain lots of laughter, random surprises and endless love.',
     'The crystal ball sees… a boy who will forget everything except your birthday.',
@@ -610,7 +610,7 @@ export const birthdayConfig = {
     "Aapki kundali mein likha hai: Ek banda aapke nakhre uthayega aur khud ko lucky samjhega.",
     "Aapki life mein shopping bags badhne wale hain aur meri savings thodi kam hone wali hain. 😂",
     "Stars predict kar rahe hain ki aap hamesha right rahogi. Chahe Google kuch bhi kahe!",
-    "Aapke future mein ek serious discussion hoga: Aaj Maggi banayein ya order karein?",
+    "Aapke future mein ek serious discussion hoga: Aaj Kahan banayein ya order karein?",
     "Aane wale dino mein koi aapse poochega: 'Gussa ho?' Aur aapka jawab hoga: 'Nahi toh!' Universe knows the truth. 😂",
     "Aapko ek aisa partner milne wala hai jo aapki 100 photos click karega aur aap kahogi: Ek bhi achhi nahi aayi!",
     "Prediction: Aapka mood swings aur meri patience ka rishta agle 100 saal tak chalega.",
@@ -656,7 +656,7 @@ export const birthdayConfig = {
   // ──────────────────────────── 11. BUCKET LIST ────────────────────────────
   bucketList: [
     'Watch the sunrise together 🌅', 'Go on a random road trip 🚗', 'Cook something together 🍳', 'Visit our dream destination ✈️',
-    'Celebrate another birthday together 🎂', 'Watch stars together ✨', 'Have a Maggi date 🍜', 'Take silly pictures together 🤪',
+    'Celebrate another birthday together 🎂', 'Watch stars together ✨', 'Have a Dosa date 🍜', 'Take silly pictures together 🤪',
     'Dance in the rain 🌧️', 'Go camping under the stars ⛺', 'Learn a dance together 💃', 'Watch a movie marathon in pajamas 🎬',
     'Plant a tree together 🌳', 'Take a pottery class 🏺', 'Write letters to our future selves ✉️', 'Ride a hot air balloon 🎈',
     'Visit a snowy place together ❄️', 'Have a picnic in a park 🧺', 'Build a blanket fort 🏰', 'Go on a food crawl 🍢',
@@ -778,22 +778,22 @@ export const birthdayConfig = {
       { t: 'Open when you need motivation 💪', m: 'aap jo bhi karti ho, kamaal karti ho. Aur jab thak jao, yaad rakhna ek banda hai jo aapke liye taali bajane ko hamesha ready hai 👏' },
     ] as { t: string; m: string; photo?: Img }[],
     knowMe: [
-      { q: 'Mera favourite khana?', o: ['Biryani', 'Pizza', 'Dal chawal', 'Maggi'], a: 0 },
+      { q: 'Mera favourite khana?', o: ['Paw Bhaji', 'Pizza', 'Dal Bati', 'Idali'], a: 3 },
       { q: 'Main sabse zyada kya karta hoon?', o: ['Code', 'Sona', 'Aapko yaad', 'Sab kuch'], a: 3 },
       { q: 'Mera dream destination?', o: ['Goa', 'Manali', 'Paris', 'Kahin bhi, aapke saath'], a: 3 },
       { q: 'Main kis cheez se darta hoon?', o: ['Cockroach', 'Tumhara gussa', 'Exams', 'Bills'], a: 1 },
-      { q: 'Aapko sabse pehle maine kya bola tha?', o: ['Hi', 'Hello', 'Kaise ho', 'Yaad nahi 😅'], a: 0 },
+      { q: 'Aapko sabse pehle maine kya bola tha?', o: ['Shalu ji', 'Oye', 'Su', 'Yaad nahi 😅'], a: 0 },
     ],
     knowMeResult: [
-      { min: 0, text: 'Hmm... thodi aur homework karni padegi 😜 Par phir bhi aap meri favourite ho!' },
+      { min: 0, text: 'Hmm... thodi aur homework karna padega 😜 Par phir bhi aap meri favourite ho!' },
       { min: 3, text: 'Wah! Aap mujhe kaafi achhe se jaanti ho 😍' },
       { min: 5, text: 'Perfect score! Aap to meri mind reader ho 🧠❤️' },
     ],
     catchMessage: 'Aapne 10 dil pakad liye... aur mera dil to pehle hi aapke paas hai ❤️',
     memoryQuiz: [
-      { q: 'Hamari pehli date kahan thi?', o: ['Cafe', 'Park', 'Mall', 'Restaurant'], a: 0 },
+      { q: 'Hamari pehli date kahan thi?', o: ['Cafe', 'Mandir', 'Mall', 'Restaurant'], a: 1 },
       { q: 'Hamari pehli meeting kaisi thi?', o: ['Filmy', 'Awkward', 'Funny', 'Sab kuch'], a: 3 },
-      { q: 'Hamara favourite song?', o: ['Song A', 'Song B', 'Song C', 'Song D'], a: 0 },
+      { q: 'Hamara favourite song?', o: ['Tere Sang Yara', 'Apna Bana le mujhe', 'Aarz Kiya he', 'Alfaz (Humza Ali)'], a: 0 },
     ],
     memoryResult: 'Hamari yaadein meri sabse keemti property hain ❤️',
     challenges: [
