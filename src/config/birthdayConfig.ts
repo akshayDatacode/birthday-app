@@ -114,7 +114,7 @@ export const birthdayConfig = {
   secretLetters: {
     'riddle-letter': { title: 'For my favourite puzzle 🧩', body: "Aap paheliyan solve kar leti ho, par aap khud ek pyaari si paheli ho jise main zindagi bhar solve karna chahta hoon. Har din kuch naya pata chalta hai, aur har din aur pyaar ho jata hai." },
     'quiz-letter': { title: '100/100 in my heart 💯', body: 'Quiz ka score jo bhi aaya ho, mere dil ke exam mein aap hamesha topper ho. Aur haan, re-exam nahi hoga — result permanent hai.' },
-    'sealed-letter': { title: 'Sealed with love 💌', body: `Meri jaan,\n\nKabhi kabhi lagta hai ki maine aapko dhoondha nahi, aap to kismat ne bheji ho. Aapke saath har normal din bhi special ho jata hai — chai bhi, baatein bhi, chup rehna bhi.\n\nThank you for choosing me, every single day.\n\nHamesha aapka,\n${myName}` },
+    'sealed-letter': { title: 'Sealed with love 💌', body: `Meri jaan,\n\nKabhi kabhi lagta hai ki maine aapko dhoondha nahi, aap to kismat ne bheji ho. Aapke saath har normal din bhi special ho jata hai — chai bhi, baatein bhi, chup rehna bhi.\n\nThank you for choosing me, every single day.\n\nHamesha aapka,\n${myName} (Buggu❤️)` },
     'secret-heart-letter': { title: 'Unlocked: my heart 🔓', body: 'Aapne code crack kar liya. Waise is dil ka password hamesha se ek hi tha — aapka naam. Baaki sab to bas formality thi 😌❤️' },
     'story-letter': { title: 'Our story so far 📖', body: 'Agar hamari kahani ek kitaab hoti, to main har page dog-ear kar deta. Kuch funny chapters, kuch filmy, kuch bahut simple — par mera favourite chapter hamesha "aaj" wala hota hai.' },
     'future-letter': { title: 'Dear future us 🌠', body: 'Future mein kya hoga, pata nahi. Par itna pata hai ki usme hum honge, bahut saari Maggi hogi, thodi ladaai hogi, aur usse zyada sorry-wale hugs honge. Deal?' },
@@ -125,8 +125,8 @@ export const birthdayConfig = {
   // Unlockable photos (from missions and the gift shop)
   secretPhotos: {
     'puzzle-photo': { photo: herPhoto, emoji: '🃏', caption: 'Puzzle complete!', note: 'Saare pieces mil gaye — bilkul waise jaise aapke aane ke baad meri zindagi ke saare pieces mil gaye.' },
-    'hidden-photo': { photo: require('../../assets/images/memories/temple/11.png'), emoji: '🖼️', caption: 'The hidden one', note: 'Ye photo maine sabse chhupa ke rakhi thi. Ab ye aapki hai.' },
-    'memory-box': { photo: require('../../assets/images/memories/first-date.jpeg'), emoji: '📦', caption: 'From the memory box', note: 'Memory box se nikli ek yaad — jo main kabhi bhoolna nahi chahta.' },
+    'hidden-photo': { photo: require('../../assets/images/memories/first-date.jpeg'), emoji: '🖼️', caption: 'The hidden one', note: 'Ye photo maine sabse chhupa ke rakhi thi. Ab ye aapki hai.' },
+    'memory-box': { photo: require('../../assets/images/memories/temple/11.png'), emoji: '📦', caption: 'From the memory box', note: 'Memory box se nikli ek yaad — jo main kabhi bhoolna nahi chahta.' },
   } as Record<string, SecretPhoto>,
 
   // ─────────────────────────────── 4. QUIZZES ───────────────────────────────
@@ -151,9 +151,9 @@ export const birthdayConfig = {
       questions: [
         { q: 'Hum dono mein se pehle "I miss you" kaun bolta hai?', options: ['Aap', 'Main', 'Dono saath', 'Koi nahi, bas feel karte hain'], answer: 1, reveal: 'Main. Hamesha. No shame 😌' },
         { q: 'Ladaai ke baad pehle kaun maanta hai?', options: ['Main', 'Aap', 'Maggi', 'Time'], answer: 0 },
-        { q: 'Mera favourite time of the day?', options: ['Subah', 'Lunch time', 'Raat ki call', 'Weekend'], answer: 2 },
-        { q: 'Main aapko kis naam se sabse zyada bulata hoon?', options: ['Su', 'Princess', 'Meri jaan', 'Sab'], answer: 3 },
-        { q: 'Hamari best date idea?', options: ['Fancy dinner', 'Long drive', 'Maggi + baatein', 'Movie'], answer: 2 },
+        { q: 'Mera favourite time of the day?', options: ['Subah', 'Ground ki walk', 'Raat ki call', 'Weekend'], answer: 1 },
+        { q: 'Main aapko kis naam se sabse zyada bulata hoon?', options: ['Su', 'Princess', 'Meri jaan', 'Sab'], answer: 0 },
+        { q: 'Hamari best date idea?', options: ['Fancy dinner', 'Long drive', 'Long Drive + Momos + Cofee', 'Movie'], answer: 2 },
         { q: 'Main aapki kaunsi cheez sabse zyada pasand karta hoon?', options: ['Smile', 'Aankhein', 'Baatein', 'Ye choose karna impossible hai'], answer: 3, reveal: 'Galat question tha. Sab kuch 😍' },
       ],
       results: [
@@ -222,9 +222,8 @@ export const birthdayConfig = {
       'Digit 1-2: Aapke birthday ki date DD 🎂',
       'Digit 2-3: Mere birthday ki date DD 🎈',
       'Digit 4-5: Mahina — December ka digit 📅',
-      'Digit 6-7-8-9: Apka birth year ✨',
     ],
-    code: '2325121996',
+    code: '232512',
   },
 
   // Mission 15: which memory is my favourite?
@@ -734,7 +733,7 @@ export const birthdayConfig = {
     music: null as number | null,
     // your personal voice message for the final reveal (record & add, see VOICE BOX above)
     voiceMessage: null as number | null,
-    letter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}`,
+    letter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}❤️ (Buggu)`,
     message: `23 December is your birthday, but honestly, the biggest gift is that I get to be a part of your life.\n\nI don't promise a perfect love story, but I promise to keep making our story beautiful, one memory at a time.\n\nThank you for being you.\n\nHappy Birthday, my favourite human. ❤️`,
     gallery: [
       { photo: require('../../assets/images/memories/temple/9.png'), emoji: '☕', caption: 'Where it began' },
@@ -804,7 +803,7 @@ export const birthdayConfig = {
       'Hamari favourite memory batao 🌸',
     ],
     unlock: { hint: 'Hint: Apka birthday (DDMM)', code: '2312', message: 'Secret message: Aap meri zindagi ki sabse achhi baat ho. ❤️' },
-    finalLetter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}`,
+    finalLetter: `Meri jaan,\n\nPata nahi kab aap meri aadat se meri zaroorat ban gayi. Aapki hasi meri sabse favourite jagah hai. Is saal bhi, aane wale har saal bhi, bas aapka haath pakad ke chalna chahta hoon.\n\nHappy Birthday! 🎂\n\nHamesha aapka,\n${myName}❤️`,
     lastSurprise: 'Birthday toh har saal aayega, par aapke saath har saal celebrate karna meri favourite wish hai. Happy Birthday, meri jaan! ❤️',
   },
 };
