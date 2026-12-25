@@ -10,4 +10,5 @@ export * from './SurpriseView';
 export * from './Screen';
 export * from './HoldButton';
 export * from './Certificate';
+export * from './DownloadGift';
 export * from './GoldenTicket';

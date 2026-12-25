@@ -255,6 +255,10 @@ export const birthdayConfig = {
   // ─────────────────────────────── 5. LOVE ARCADE ───────────────────────────────
   arcadeReward: { xp: 25, coins: 10 }, // given only for the FIRST win of each game
   arcade: {
+    loveWheelWhatsApp: {
+      phoneNumber: '+919753602676', // WhatsApp number in international format, without + or spaces.
+      message: (challenge: string) => `My Love Wheel challenge is: ${challenge}\n\nI’m going to do it! 💕`,
+    },
     catchHearts: { target: 15, seconds: 30, win: 'Aapne 15 dil pakad liye… aur mera dil to pehle hi aapke paas hai ❤️', lose: 'Arre! Dil phisal gaye. Ek aur try? 💪' },
     emojiDecoder: [
       { emoji: '☕👫💬⏰', options: ['Coffee date jo kabhi khatam nahi hui', 'Office meeting', 'Breakfast'], answer: 0, right: 'Bilkul! Coffee thandi, baatein garam ☕', wrong: 'Nahi re! Ye hamari never-ending coffee date hai 😅' },
