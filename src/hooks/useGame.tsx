@@ -1,8 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { birthdayConfig as cfg } from '../config/birthdayConfig';
 import type { GameId, GiftId } from '../config/types';
 import * as E from '../services/gameEngine';
 import { loadJSON, removeKeys, saveJSON, STORAGE_KEYS } from '../services/storage';
+import { queueProgress, queueProgressReset, scheduleProgressSync, syncProgress } from '../services/cloud/syncService';
 
 const rules: E.Rules = {
   achievementReward: cfg.achievementReward,
@@ -46,14 +48,39 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [toastQueue, setToastQueue] = useState<string[]>([]);
   const ref = useRef(state);
+  const readyRef = useRef(false);
 
   useEffect(() => {
-    loadJSON<unknown>(STORAGE_KEYS.game).then(raw => {
+    let mounted = true;
+    loadJSON<unknown>(STORAGE_KEYS.game).then(async raw => {
       const s = E.seedBucket(E.hydrate(raw), cfg.bucketList);
       ref.current = s;
       setState(s);
       setReady(true);
+      readyRef.current = true;
+      const cloudState = await syncProgress(s);
+      if (mounted && cloudState) {
+        const latest = ref.current;
+        if (latest === s) {
+          const restored = E.seedBucket(E.hydrate(cloudState), cfg.bucketList);
+          ref.current = restored; setState(restored); await saveJSON(STORAGE_KEYS.game, restored);
+        } else {
+          void queueProgress(latest).then(() => scheduleProgressSync(latest));
+        }
+      }
     });
+    const subscription = AppState.addEventListener('change', next => {
+      if (next === 'active' && readyRef.current) {
+        const snapshot = ref.current;
+        void syncProgress(snapshot).then(cloudState => {
+        if (cloudState && ref.current === snapshot) {
+          const restored = E.seedBucket(E.hydrate(cloudState), cfg.bucketList);
+          ref.current = restored; setState(restored); void saveJSON(STORAGE_KEYS.game, restored);
+        }
+        });
+      }
+    });
+    return () => { mounted = false; subscription.remove(); };
   }, []);
 
   /** Apply a pure transition to the LATEST state (never a stale closure), persist, and return its result. */
@@ -63,6 +90,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       ref.current = res.state;
       setState(res.state);
       saveJSON(STORAGE_KEYS.game, res.state);
+      void queueProgress(res.state).then(() => scheduleProgressSync(res.state));
     }
     const ach = (res as unknown as Partial<Result>).outcome?.achievements;
     if (ach?.length) setToastQueue(q => [...q, ...ach]);
@@ -110,6 +138,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       ref.current = s;
       setState(s);
       setToastQueue([]);
+      await queueProgressReset(s);
     },
   }), [commit]);
 

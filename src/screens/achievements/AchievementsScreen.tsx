@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { birthdayConfig as cfg } from '../../config/birthdayConfig';
@@ -11,6 +12,7 @@ import { colors, gradients, radius } from '../../utils/theme';
 /** Progress dashboard: level, XP, coins, badges and per-area progress. */
 export default function AchievementsScreen() {
   const { state, resetAll } = useGame();
+  const router = useRouter();
   const st = useStats();
   const [confirm, setConfirm] = useState(0);
   const lv = st.level;
@@ -68,6 +70,8 @@ export default function AchievementsScreen() {
           </View>
         ))}
       </GlassCard>
+
+      <Button variant="soft" label="Cloud backup & recovery" icon="☁️" onPress={() => router.push('/cloud-account')} />
 
       <View style={{ marginTop: 20, gap: 6 }}>
         <Txt variant="caption" center>For {cfg.myName}: test everything first, then reset before you hand over the phone.</Txt>
