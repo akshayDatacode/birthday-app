@@ -4,7 +4,7 @@ import { birthdayConfig as cfg } from '../config/birthdayConfig';
 import type { GameId, GiftId } from '../config/types';
 import * as E from '../services/gameEngine';
 import { loadJSON, removeKeys, saveJSON, STORAGE_KEYS } from '../services/storage';
-import { queueProgress, queueProgressReset, scheduleProgressSync, syncProgress } from '../services/cloud/syncService';
+import { queueProgress, queueProgressReset, recordEvents, scheduleProgressSync, syncProgress } from '../services/cloud/syncService';
 
 const rules: E.Rules = {
   achievementReward: cfg.achievementReward,
@@ -41,6 +41,10 @@ type GameCtx = {
   assignChallenge: (date: string, challengeId: string) => void;
   completeChallenge: (input: Parameters<typeof E.completeChallenge>[1]) => E.Outcome;
   resetAll: () => Promise<void>;
+  /** the latest state, outside of rendering */
+  current: () => E.GameState;
+  /** replace everything (account switch, cloud copy) without queueing an upload */
+  adopt: (raw: unknown) => void;
 };
 
 const Ctx = createContext<GameCtx | null>(null);
@@ -87,12 +91,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   /** Apply a pure transition to the LATEST state (never a stale closure), persist, and return its result. */
   const commit = useCallback(<R,>(fn: (s: E.GameState) => { state: E.GameState } & R): R => {
-    const res = fn(ref.current);
+    const before = ref.current;
+    const res = fn(before);
     if (res.state !== ref.current) {
       ref.current = res.state;
       setState(res.state);
       saveJSON(STORAGE_KEYS.game, res.state);
       void queueProgress(res.state).then(() => scheduleProgressSync(res.state));
+      recordEvents(before, res.state);
     }
     const ach = (res as unknown as Partial<Result>).outcome?.achievements;
     if (ach?.length) setToastQueue(q => [...q, ...ach]);
@@ -143,6 +149,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       setState(s);
       setToastQueue([]);
       await queueProgressReset(s);
+    },
+    current: () => ref.current,
+    adopt: raw => {
+      const s = E.seedBucket(E.hydrate(raw), cfg.bucketList);
+      ref.current = s;
+      setState(s);
+      setToastQueue([]);
+      void saveJSON(STORAGE_KEYS.game, s);
     },
   }), [commit]);
 

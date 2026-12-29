@@ -12,3 +12,5 @@ export * from './HoldButton';
 export * from './Certificate';
 export * from './DownloadGift';
 export * from './GoldenTicket';
+export * from './Field';
+export * from './Checkbox';

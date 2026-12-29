@@ -71,7 +71,7 @@ export default function AchievementsScreen() {
         ))}
       </GlassCard>
 
-      <Button variant="soft" label="Cloud backup & recovery" icon="☁️" onPress={() => router.push('/cloud-account')} />
+      <Button variant="soft" label="Account & cloud backup" icon="☁️" onPress={() => router.push('/cloud-account')} />
 
       <View style={{ marginTop: 20, gap: 6 }}>
         <Txt variant="caption" center>For {cfg.myName}: test everything first, then reset before you hand over the phone.</Txt>

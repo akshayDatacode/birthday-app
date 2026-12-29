@@ -1,38 +1,84 @@
 import 'dotenv/config';
 import 'reflect-metadata';
-import { Body, CanActivate, ConflictException, Controller, ExecutionContext, Get, Injectable, Module, Param, Post, Put, Req, UnauthorizedException, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, ConflictException, Controller, Get, HttpCode, Module, Param, Post, Put, Req, UnauthorizedException, UseGuards, ValidationPipe } from '@nestjs/common';
 import { APP_GUARD, NestFactory } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { IsInt, IsObject, IsString, IsUUID, MaxLength, Min, MinLength } from 'class-validator';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { Throttle, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { IsInt, IsObject, IsOptional, IsString, IsUUID, MaxLength, Min, MinLength } from 'class-validator';
+import { createHash, randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
 import { Pool } from 'pg';
 import * as jwt from 'jsonwebtoken';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiBody, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiProperty, ApiTags, DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { arrayValues, isChallengeRecord, isObject, mergeState, objectKeys, stringValues } from './merge';
+import { CouplesService } from './couples.service';
+import { PrismaService } from './prisma.service';
+import { AuthGuard, AuthedRequest } from './auth.guard';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5, idleTimeoutMillis: 30_000 });
 const secret = () => { if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters'); return process.env.JWT_SECRET; };
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+const scrypt = promisify(scryptCallback);
+const passwordHash = async (password: string) => {
+  const salt = randomBytes(16);
+  const derived = await scrypt(password, salt, 64) as Buffer;
+  return `scrypt$${salt.toString('hex')}$${derived.toString('hex')}`;
+};
+const verifyPassword = async (password: string, encoded: string) => {
+  const [algorithm, saltHex, keyHex] = encoded.split('$');
+  if (algorithm !== 'scrypt' || !/^[a-f0-9]{32}$/i.test(saltHex ?? '') || !/^[a-f0-9]{128}$/i.test(keyHex ?? '')) return false;
+  const expected = Buffer.from(keyHex, 'hex');
+  const actual = await scrypt(password, Buffer.from(saltHex, 'hex'), expected.length) as Buffer;
+  return timingSafeEqual(actual, expected);
+};
+const normalizePhone = (phone: string) => phone.replace(/[\s().-]/g, '');
+const accessTokenFor = (userId: string) => jwt.sign({}, secret(), { subject: userId, expiresIn: '30d', issuer: 'littleworld-api', audience: 'littleworld-app' });
 const LETTER_IDS = new Set(['riddle-letter','quiz-letter','sealed-letter','secret-heart-letter','story-letter','future-letter','shop-letter','code-letter']);
 const PHOTO_IDS = new Set(['puzzle-photo','hidden-photo']);
 const PURCHASE_IDS = new Set(['pink-heart','love-letter','memory-box','mystery-box','birthday-crown','golden-ticket']);
 class RegisterDto { @IsUUID() userId!: string; @IsString() @MinLength(32) @MaxLength(128) recoverySecret!: string; }
 class RecoverDto extends RegisterDto {}
+class PhonePasswordDto {
+  @ApiProperty({ example: '+14155552671', description: 'Phone in international E.164 form; common punctuation is accepted.' })
+  @IsString() @MinLength(8) @MaxLength(32) phoneNumber!: string;
+  @ApiProperty({ minLength: 12, maxLength: 128, example: 'a-long-example-password' })
+  @IsString() @MinLength(12) @MaxLength(128) password!: string;
+}
+class CreateCoupleInvitationDto {
+  @ApiProperty({ required: false, minLength: 1, maxLength: 120, example: 'Su + Buggu' })
+  @IsOptional() @IsString() @MinLength(1) @MaxLength(120) name?: string;
+}
+class AcceptCoupleInvitationDto {
+  @ApiProperty({ minLength: 43, maxLength: 43, example: 'sample-base64url-invitation-code-value-here00000000' })
+  @IsString() @MinLength(43) @MaxLength(43) inviteCode!: string;
+}
+class TokenResponseDto {
+  @ApiProperty({ format: 'uuid' }) userId!: string;
+  @ApiProperty() accessToken!: string;
+  @ApiProperty({ example: 'Bearer' }) tokenType!: string;
+  @ApiProperty({ example: 2592000 }) expiresIn!: number;
+}
+class CoupleInvitationResponseDto {
+  @ApiProperty({ format: 'uuid' }) coupleId!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ minLength: 43, maxLength: 43 }) inviteCode!: string;
+  @ApiProperty({ format: 'date-time' }) expiresAt!: Date;
+}
+class CoupleMemberResponseDto {
+  @ApiProperty({ format: 'uuid' }) userId!: string;
+  @ApiProperty({ nullable: true }) displayName!: string | null;
+}
+class CurrentCoupleResponseDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ format: 'date-time' }) createdAt!: Date;
+  @ApiProperty({ type: [CoupleMemberResponseDto] }) members!: CoupleMemberResponseDto[];
+}
+class CoupleEnvelopeResponseDto {
+  @ApiProperty({ type: CurrentCoupleResponseDto, nullable: true }) couple!: CurrentCoupleResponseDto | null;
+}
 class StateDto { @IsObject() state!: Record<string, unknown>; @IsString() @MaxLength(80) deviceId!: string; @IsInt() @Min(0) baseVersion!: number; }
 class ProgressDto { @IsObject() fields!: Record<string, unknown>; }
-type AuthedRequest = { headers: { authorization?: string }; userId: string };
-
-@Injectable()
-class AuthGuard implements CanActivate {
-  canActivate(context: ExecutionContext) {
-    const req = context.switchToHttp().getRequest<AuthedRequest>();
-    const token = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
-    if (!token) throw new UnauthorizedException();
-    try { req.userId = (jwt.verify(token, secret()) as jwt.JwtPayload).sub!; return true; }
-    catch { throw new UnauthorizedException(); }
-  }
-}
-
 @Controller('api/users')
 class UsersController {
   @Post('register') async register(@Body() body: RegisterDto) {
@@ -47,7 +93,7 @@ class UsersController {
       }
       await client.query('INSERT INTO user_progress(user_id) VALUES($1) ON CONFLICT(user_id) DO NOTHING', [body.userId]);
       await client.query('COMMIT');
-      const token = jwt.sign({}, secret(), { subject: body.userId, expiresIn: '30d', issuer: 'littleworld-api', audience: 'littleworld-app' });
+      const token = accessTokenFor(body.userId);
       return { userId: body.userId, accessToken: token, tokenType: 'Bearer', expiresIn: 2_592_000 };
     } catch (error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
@@ -56,6 +102,77 @@ class UsersController {
     const { rows } = await pool.query('SELECT id,display_name,created_at,updated_at FROM users WHERE id=$1', [req.userId]);
     return rows[0] ?? (() => { throw new UnauthorizedException(); })();
   }
+}
+
+@Controller('api/auth')
+@ApiTags('authentication')
+class PhonePasswordAuthController {
+  @Throttle({ default: { limit: 8, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Create a phone/password account' })
+  @ApiCreatedResponse({ type: TokenResponseDto, description: 'Account created and access token issued.' })
+  @Post('register') async register(@Body() body: PhonePasswordDto) {
+    const phoneNumber = normalizePhone(body.phoneNumber);
+    if (!/^\+[1-9]\d{7,14}$/.test(phoneNumber)) throw new ConflictException('Phone number must use international E.164 format.');
+    const encodedPassword = await passwordHash(body.password);
+    const client = await pool.connect();
+    const userId = randomUUID();
+    try {
+      await client.query('BEGIN');
+      await client.query('INSERT INTO users(id,phone_number,password_hash) VALUES($1,$2,$3)', [userId, phoneNumber, encodedPassword]);
+      await client.query('INSERT INTO user_progress(user_id) VALUES($1)', [userId]);
+      await client.query('COMMIT');
+      return { userId, accessToken: accessTokenFor(userId), tokenType: 'Bearer', expiresIn: 2_592_000 };
+    } catch (error) {
+      await client.query('ROLLBACK');
+      if ((error as { code?: string }).code === '23505') throw new ConflictException('An account with this phone number already exists.');
+      throw error;
+    } finally { client.release(); }
+  }
+
+  @Throttle({ default: { limit: 8, ttl: 60_000 } })
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Log in with a phone number and password' })
+  @ApiOkResponse({ type: TokenResponseDto, description: 'Access token issued.' })
+  @Post('login') async login(@Body() body: PhonePasswordDto) {
+    const phoneNumber = normalizePhone(body.phoneNumber);
+    if (!/^\+[1-9]\d{7,14}$/.test(phoneNumber)) throw new UnauthorizedException('Invalid phone number or password.');
+    const { rows } = await pool.query('SELECT id,password_hash FROM users WHERE phone_number=$1', [phoneNumber]);
+    const row = rows[0];
+    if (!row?.password_hash || !(await verifyPassword(body.password, row.password_hash))) throw new UnauthorizedException('Invalid phone number or password.');
+    return { userId: row.id, accessToken: accessTokenFor(row.id), tokenType: 'Bearer', expiresIn: 2_592_000 };
+  }
+}
+
+@Controller('api/couples')
+@UseGuards(AuthGuard)
+@ApiTags('couples')
+@ApiBearerAuth('access-token')
+class CouplesController {
+  constructor(private readonly couples: CouplesService) {}
+
+  @Post('invitations')
+  @Throttle({ default: { limit: 8, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Create or rotate the current user’s couple invitation' })
+  @ApiBody({ type: CreateCoupleInvitationDto })
+  @ApiCreatedResponse({ type: CoupleInvitationResponseDto, description: 'Couple and invitation created. The raw invite code is only returned here.' })
+  async createInvitation(@Req() req: AuthedRequest, @Body() body: CreateCoupleInvitationDto) {
+    return this.couples.createInvitation(req.userId, body.name);
+  }
+
+  @Post('invitations/accept')
+  @Throttle({ default: { limit: 8, ttl: 60_000 } })
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Accept an invitation as the authenticated user' })
+  @ApiBody({ type: AcceptCoupleInvitationDto })
+  @ApiOkResponse({ type: CoupleEnvelopeResponseDto, description: 'Current couple and both member profiles.' })
+  async acceptInvitation(@Req() req: AuthedRequest, @Body() body: AcceptCoupleInvitationDto) {
+    return this.couples.acceptInvitation(req.userId, body.inviteCode);
+  }
+
+  @Get('current')
+  @ApiOperation({ summary: 'Get the authenticated user’s couple, if paired' })
+  @ApiOkResponse({ type: CoupleEnvelopeResponseDto, description: 'Couple and members, or { couple: null } for an unpaired user.' })
+  async current(@Req() req: AuthedRequest) { return this.couples.current(req.userId); }
 }
 
 @Controller('api/health')
@@ -157,7 +274,7 @@ class LettersController {
   }
 }
 
-@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 90 }])], controllers: [HealthController, UsersController, ProgressController, MissionsController, RewardsController, LettersController, ChallengesController], providers: [AuthGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }] }) class AppModule {}
+@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 90 }])], controllers: [HealthController, UsersController, PhonePasswordAuthController, CouplesController, ProgressController, MissionsController, RewardsController, LettersController, ChallengesController], providers: [AuthGuard, CouplesService, PrismaService, { provide: APP_GUARD, useClass: ThrottlerGuard }] }) class AppModule {}
 async function bootstrap() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required'); secret();
   const app = await NestFactory.create<NestExpressApplication>(AppModule); app.setGlobalPrefix('');
@@ -165,6 +282,9 @@ async function bootstrap() {
   app.useBodyParser('json', { limit: '1mb' });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   app.enableCors({ origin: (process.env.CORS_ORIGIN ?? '').split(',').filter(Boolean), methods: ['GET','POST','PUT','OPTIONS'], allowedHeaders: ['Content-Type','Authorization'] });
-  app.use(require('helmet')()); await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
+  app.use(require('helmet')());
+  const openApiConfig = new DocumentBuilder().setTitle('A Little World API').setDescription('Authentication, couple pairing, and existing app APIs.').setVersion('1.0.0').addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }, 'access-token').build();
+  SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, openApiConfig));
+  await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
 }
 bootstrap().catch(error => { console.error('API startup failed'); process.exitCode = 1; });

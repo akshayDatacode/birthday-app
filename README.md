@@ -59,7 +59,18 @@ The mobile app talks only to the NestJS API. Keep `DATABASE_URL` and `JWT_SECRET
 
 Set `EXPO_PUBLIC_API_URL` to the deployed HTTPS API origin (for example, `https://api.example.com`) in the Expo build environment. For local development use a reachable LAN address, not `localhost` on a physical phone. The SDK-matched SecureStore and Crypto modules are pinned in `package.json` and `package-lock.json`; install with `npm ci` in `LittleWorld/`. Native identity credentials are held in iOS Keychain / Android Keystore; web builds use AsyncStorage and therefore depend on browser profile security.
 
-On first launch, the client creates a UUID and a 256-bit random recovery secret. The server stores only the SHA-256 hash of that secret and issues a 30-day JWT. Open **Achievements → Cloud backup & recovery** and save the displayed JSON recovery code privately. On another device, paste it into the recovery field. The code is a bearer credential for that anonymous profile; anyone who gets it can access that progress. There is no email-based recovery.
+On first launch the app offers **Log in / Sign up** once; it can be skipped. Without a login, the client uses a guest profile: a UUID and a 256-bit random recovery secret. The server stores only the SHA-256 hash of that secret and issues a 30-day JWT. **Your Account → Recovery code** shows the code that moves a guest profile to another device; anyone who gets it can access that progress. There is no email-based recovery.
+
+| Screen | Route | What it does |
+| --- | --- | --- |
+| Log in / Sign up | `/login` | Phone + password. Can merge this phone's progress into the account. |
+| Your Account | `/cloud-account` | Cloud status, display name, log out, guest recovery code. |
+| Cloud history | `/cloud-history` | Missions, letters, rewards and challenges recorded by the server. |
+| Our Couple | `/couple` | Create or rotate an invite code, join with one, see both members. Needs a phone login. |
+
+While a phone account is signed in, the guest progress is set aside on the device and returns on log-out. Logging out first syncs, and warns if something could not be saved. When a session expires, play continues offline and syncs after logging in again. Without `EXPO_PUBLIC_API_URL`, all of these entry points stay hidden.
+
+The API also supports phone-number and password accounts. Phone numbers must be supplied in international E.164 format (for example, `+14155552671`; spaces, parentheses, periods, and hyphens are ignored). Passwords must contain 12–128 characters. Phone/password registration does not verify phone ownership; phone verification is not part of this release. Existing recovery-code accounts remain supported.
 
 ### API
 
@@ -67,6 +78,11 @@ All routes are under `/api`. Authenticated routes require `Authorization: Bearer
 
 | Method and route | Purpose |
 | --- | --- |
+| `POST /auth/register` | Create an account using `{ phoneNumber, password }`; returns a JWT. |
+| `POST /auth/login` | Authenticate using `{ phoneNumber, password }`; returns a JWT. |
+| `POST /couples/invitations` | Authenticated user creates a couple and invitation with `{ name }`, or rotates the owner’s pending invitation. |
+| `POST /couples/invitations/accept` | Authenticated user joins through `{ inviteCode }`; invite is single-use and expires after 24 hours. |
+| `GET /couples/current` | Return the caller’s couple and members, or `{ "couple": null }` before pairing. |
 | `POST /users/register` | Register/reconnect a device using `{ userId, recoverySecret }`; returns a JWT. |
 | `POST /users/recover` | Verify the same recovery credentials and issue a token. |
 | `GET /users/me` | Return the token owner’s profile. |
@@ -83,7 +99,7 @@ All routes are under `/api`. Authenticated routes require `Authorization: Bearer
 | `GET /letters/revealed` | List revealed letters. |
 | `POST /letters/:letterId/reveal` | Record a reveal once. |
 
-The API uses parameterized PostgreSQL queries, UUID-owned records, DTO validation, a global rate limit, helmet headers, and CORS allowlisting. Migrations create indexes and unique `(user_id, item_id)` constraints. The client writes to AsyncStorage immediately and retries cloud sync when the app becomes active or state changes; failed requests leave local progress usable. “Reset all progress” is queued offline and clears the authenticated cloud profile transactionally when connectivity returns.
+The API uses parameterized PostgreSQL queries, UUID-owned records, DTO validation, a global rate limit, helmet headers, and CORS allowlisting. OpenAPI documentation is served at `/api/docs`. Couple data uses Prisma Client mapped to the existing PostgreSQL database; SQL migrations remain the migration authority to preserve the existing schema and records. Membership is derived from the authenticated JWT user, invitation codes are stored only as hashes, and one user can belong to one couple. The client writes to AsyncStorage immediately and retries cloud sync when the app becomes active or state changes; failed requests leave local progress usable. “Reset all progress” is queued offline and clears the authenticated user’s cloud progress transactionally when connectivity returns.
 
 ### Deployment notes
 

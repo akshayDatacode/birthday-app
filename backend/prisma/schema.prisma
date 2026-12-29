@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// This maps the existing users table. SQL migrations remain the schema authority
+// so that legacy tables and data are not recreated by Prisma Migrate.
+model User {
+  id                 String               @id @db.Uuid
+  displayName        String?              @map("display_name") @db.VarChar(120)
+  recoverySecretHash String?              @map("recovery_secret_hash") @db.Char(64)
+  phoneNumber        String?              @map("phone_number") @db.VarChar(16)
+  passwordHash       String?              @map("password_hash") @db.VarChar(180)
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime             @default(now()) @map("updated_at") @db.Timestamptz(6)
+  memberships        CoupleMembership[]
+  createdCouples     Couple[]             @relation("CoupleCreator")
+  sentInvitations    CoupleInvitation[]   @relation("InvitationCreator")
+  acceptedInvitations CoupleInvitation[]  @relation("InvitationAcceptor")
+
+  @@map("users")
+}
+
+model Couple {
+  id          String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String              @db.VarChar(120)
+  createdById String              @map("created_by_user_id") @db.Uuid
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime            @default(now()) @map("updated_at") @db.Timestamptz(6)
+  createdBy   User                @relation("CoupleCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  memberships CoupleMembership[]
+  invitations CoupleInvitation[]
+
+  @@map("couples")
+}
+
+model CoupleMembership {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  coupleId  String   @map("couple_id") @db.Uuid
+  userId    String   @unique(map: "couple_memberships_user_unique") @map("user_id") @db.Uuid
+  role      String   @default("member") @db.VarChar(24)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  couple    Couple   @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([coupleId, userId], map: "couple_memberships_couple_user_unique")
+  @@index([coupleId], map: "couple_memberships_couple_idx")
+  @@map("couple_memberships")
+}
+
+model CoupleInvitation {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  coupleId          String    @map("couple_id") @db.Uuid
+  createdByUserId   String    @map("created_by_user_id") @db.Uuid
+  acceptedByUserId  String?   @map("accepted_by_user_id") @db.Uuid
+  codeHash          String    @unique(map: "couple_invitations_code_hash_unique") @map("code_hash") @db.Char(64)
+  expiresAt         DateTime  @map("expires_at") @db.Timestamptz(6)
+  acceptedAt        DateTime? @map("accepted_at") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  couple            Couple    @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  createdBy         User      @relation("InvitationCreator", fields: [createdByUserId], references: [id], onDelete: Cascade)
+  acceptedBy        User?     @relation("InvitationAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([coupleId, expiresAt], map: "couple_invitations_couple_expiry_idx")
+  @@map("couple_invitations")
+}

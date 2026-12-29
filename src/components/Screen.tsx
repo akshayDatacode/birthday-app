@@ -51,7 +51,7 @@ export function StatChips() {
 export function Screen({ title, subtitle, children, scroll = true, showStats, hearts = 8, colors: grad, dark, right, onBack, hideBack, contentStyle }: Props) {
   const insets = useSafeAreaInsets();
   const body = scroll ? (
-    <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }, contentStyle]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }, contentStyle]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       {children}
     </ScrollView>
   ) : (

@@ -593,7 +593,7 @@ export const birthdayConfig = {
     title: 'Aaj Ka Mini Challenge 💌',
     tagline: 'Card share kijiye, WhatsApp par challenge kijiye, aur XP jeetiye.',
     nickname: 'Buggu',
-    brand: 'A Little World of You',
+    brand: 'A Little World of Us',
     /** heading on the card she shares */
     cardHeading: 'Aaj mujhe ye challenge mila!',
     replies: [

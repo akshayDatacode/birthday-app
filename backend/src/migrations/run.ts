@@ -8,7 +8,7 @@ async function run() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5 });
   try {
     await pool.query('CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-    for (const name of ['001_initial', '002_happiness_challenges']) {
+    for (const name of ['001_initial', '002_happiness_challenges', '003_phone_password_auth', '004_couples_and_invitations']) {
       const { rowCount } = await pool.query('SELECT name FROM schema_migrations WHERE name = $1', [name]);
       if (rowCount) continue;
       const client = await pool.connect();

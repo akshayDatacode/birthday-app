@@ -4,6 +4,8 @@ export const STORAGE_KEYS = {
   game: 'mission23:v1',
   music: 'mission23:music',
   classic: 'p', // progress of the original 5-layer journey (kept for compatibility)
+  guestSlot: 'littleworld:guest-slot:v1', // this device's own progress, set aside while a phone account is signed in
+  welcomeSeen: 'littleworld:welcome-seen:v1',
 };
 
 export async function loadJSON<T>(key: string): Promise<T | null> {

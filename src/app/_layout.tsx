@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { Stack, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
@@ -14,6 +14,7 @@ import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
 import { GreatVibes_400Regular } from '@expo-google-fonts/great-vibes/400Regular';
 import { GameProvider, useGame } from '../hooks/useGame';
+import { AccountProvider, useAccount } from '../hooks/useAccount';
 import { MusicProvider } from '../hooks/useMusic';
 import { RewardProvider } from '../hooks/useReward';
 import { AchievementToast } from '../components/AchievementToast';
@@ -36,8 +37,13 @@ function Loading() {
 
 function Navigator({ fontsReady }: { fontsReady: boolean }) {
   const { ready } = useGame();
+  const { needsWelcome } = useAccount();
+  const router = useRouter();
+  const pathname = usePathname();
   const all = ready && fontsReady;
   useEffect(() => { if (all) SplashScreen.hideAsync().catch(() => {}); }, [all]);
+  // Offer login once, and only from the home screen, so deep links still open where they should.
+  useEffect(() => { if (all && needsWelcome && pathname === '/') router.replace('/login'); }, [all, needsWelcome, pathname, router]);
   if (!all) return <Loading />;
   return (
     <>
@@ -56,6 +62,7 @@ export default function RootLayout() {
   });
   return (
     <GameProvider>
+     <AccountProvider>
       <MusicProvider>
         <RewardProvider>
           <StatusBar style="dark" />
@@ -63,6 +70,7 @@ export default function RootLayout() {
           <Navigator fontsReady={loaded || !!error} />
         </RewardProvider>
       </MusicProvider>
+     </AccountProvider>
     </GameProvider>
   );
 }

@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { birthdayConfig as cfg } from '../../config/birthdayConfig';
 import { useGame, useStats } from '../../hooks/useGame';
+import { useAccount } from '../../hooks/useAccount';
 import { useMusic } from '../../hooks/useMusic';
 import { useReward } from '../../hooks/useReward';
 import { canStartMission, dayKey, daysUntilBirthday, isMissionComplete } from '../../services/gameEngine';
@@ -132,6 +133,7 @@ export default function DashboardScreen() {
   const { state } = useGame();
   const stats = useStats();
   const music = useMusic();
+  const account = useAccount();
   useEffect(() => { music.start(); }, []);
 
   const days = daysUntilBirthday(new Date(), cfg.birthday.month, cfg.birthday.day);
@@ -153,6 +155,11 @@ export default function DashboardScreen() {
           <PressableScale onPress={() => router.push('/achievements')} style={s.levelChip} accessibilityLabel="Your level">
             <Txt variant="caption" color={colors.burgundy}>Lv {stats.level.level} · {stats.level.title}</Txt>
           </PressableScale>
+          {account.configured ? (
+            <PressableScale onPress={() => router.push(account.phoneNumber && !account.expired ? '/cloud-account' : '/login')} testID="account" accessibilityLabel={account.phoneNumber ? 'Your account' : 'Log in'} style={s.iconBtn}>
+              <Txt style={{ fontSize: 18 }}>{account.expired ? '⚠️' : '👤'}</Txt>
+            </PressableScale>
+          ) : null}
         </View>
 
         <Animated.View entering={FadeInDown.duration(600)} style={{ alignItems: 'center', gap: 8 }}>
@@ -231,6 +238,12 @@ export default function DashboardScreen() {
           <Tile emoji="💎" title="My Treasures" meta={`${stats.rewards} unlocked`} href="/treasures" colors={['#FFE4EC', '#F7C6D4']} testID="tile-treasures" />
           <Tile emoji="🏅" title="Achievements" meta={`${stats.badges}/8 badges`} href="/achievements" colors={['#FFF4D6', '#F3D9B1']} testID="tile-achievements" />
         </Section>
+        {account.configured ? (
+          <Section title="Together" delay={530}>
+            <Tile emoji="💑" title="Our Couple" meta="Pair with your partner" href="/couple" colors={['#FFE4EC', '#F8BBD0']} testID="tile-couple" />
+            <Tile emoji="☁️" title="Your Account" meta={account.phoneNumber ?? 'Backup & login'} href="/cloud-account" colors={['#EDE3FA', '#D1C4E9']} testID="tile-account" />
+          </Section>
+        ) : null}
         <Section title="Birthday" delay={560}>
           <Tile wide emoji="🎂" title="The Birthday Journey" meta="Cake, love letters, challenges & the final letter" href="/journey" colors={['#FFE4EC', '#F8BBD0']} testID="tile-journey" />
         </Section>
