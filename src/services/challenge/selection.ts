@@ -33,17 +33,3 @@ export function formatDate(date: string): string {
   const [y, m, d] = date.split('-').map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
-
-export type SubmissionFlags = {
-  enableTextSubmission: boolean; enablePhotoSubmission: boolean; enableAudioSubmission: boolean; enableVideoSubmission: boolean;
-};
-/** Which inputs to show: what the challenge supports AND the config allows. */
-export function submissionControls(c: Challenge, f: SubmissionFlags) {
-  const has = (t: Challenge['submissionTypes'][number], on: boolean) => on && c.submissionTypes.includes(t);
-  return {
-    text: has('text', f.enableTextSubmission),
-    photo: has('photo', f.enablePhotoSubmission),
-    audio: has('audio', f.enableAudioSubmission),
-    video: has('video', f.enableVideoSubmission),
-  };
-}

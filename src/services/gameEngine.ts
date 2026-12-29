@@ -46,22 +46,18 @@ export type GameState = {
   adventure: string | null;
   dailyClaimed: string | null;
   timelineSeen: number[];
-  /** today's pinned happiness challenge, so it never changes within a day */
+  /** today's pinned mini challenge, so it never changes within a day */
   challengeDaily: ChallengeAssignment | null;
-  /** local day key -> completed happiness challenge (one per day) */
+  /** local day key -> completed mini challenge (one per day) */
   challengeLog: Record<string, ChallengeRecord>;
 };
 
 export type ChallengeAssignment = { date: string; challengeId: string };
-export type SubmissionMedia = { type: 'photo' | 'audio' | 'video'; uri: string };
 export type ChallengeRecord = {
   challengeId: string;
   date: string;
   completedAt: number;
   xp: number;
-  text?: string;
-  /** a file on the device that completed it: never uploaded */
-  media?: SubmissionMedia;
 };
 
 export const initialState = (): GameState => ({
@@ -268,9 +264,7 @@ export function purchase(s: GameState, gift: ShopGift, now: number, opts: { myst
   return { ok: true, state };
 }
 
-// ───────────────────────────── happiness challenge ─────────────────────────────
-
-export const MAX_CHALLENGE_TEXT = 500;
+// ───────────────────────────── mini challenges ─────────────────────────────
 
 export function assignChallenge(s: GameState, date: string, challengeId: string): GameState {
   if (s.challengeDaily?.date === date && s.challengeDaily.challengeId === challengeId) return s;
@@ -278,13 +272,9 @@ export function assignChallenge(s: GameState, date: string, challengeId: string)
 }
 
 /** Completes the challenge of one day. A second call for the same day changes nothing and pays nothing. */
-export function completeChallenge(s: GameState, input: { date: string; challengeId: string; xp: number; text?: string; media?: SubmissionMedia }, rules: Rules, now: number): { state: GameState; outcome: Outcome } {
+export function completeChallenge(s: GameState, input: { date: string; challengeId: string; xp: number }, rules: Rules, now: number): { state: GameState; outcome: Outcome } {
   if (s.challengeLog[input.date]) return { state: s, outcome: noGain(false) };
-  const text = input.text?.trim().slice(0, MAX_CHALLENGE_TEXT);
-  const record: ChallengeRecord = {
-    challengeId: input.challengeId, date: input.date, completedAt: now, xp: input.xp,
-    ...(text ? { text } : {}), ...(input.media ? { media: input.media } : {}),
-  };
+  const record: ChallengeRecord = { ...input, completedAt: now };
   const state = { ...s, xp: s.xp + input.xp, challengeLog: { ...s.challengeLog, [input.date]: record } };
   return withAchievements(state, { firstTime: true, xp: input.xp, coins: 0, achievements: [] }, rules, now);
 }

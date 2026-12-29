@@ -14,22 +14,22 @@ export const SHARE_THEMES = Object.keys(THEMES) as ShareTheme[];
 export const shareThemeLabel = (t: ShareTheme) => THEMES[t].label;
 export const defaultTheme = (c: Challenge): ShareTheme => (c.category === 'Mystery' ? 'mystery' : c.category === 'Funny' ? 'fun' : 'love');
 
-type Props = { challenge: Challenge; number: string; date: string; brand: string; theme: ShareTheme };
+type Props = { challenge: Challenge; number: string; date: string; heading: string; brand: string; theme: ShareTheme };
 
 /** The on-screen preview IS what gets captured, so they can't differ. Nothing is truncated: the card grows. */
-export const ChallengeShareCard = React.forwardRef<React.ComponentRef<typeof View>, Props>(function ChallengeShareCard({ challenge, number, date, brand, theme }, ref) {
+export const ChallengeShareCard = React.forwardRef<React.ComponentRef<typeof View>, Props>(function ChallengeShareCard({ challenge, number, date, heading, brand, theme }, ref) {
   const t = THEMES[theme];
   return (
     <View ref={ref} collapsable={false} testID="share-card">
       <LinearGradient colors={t.bg} style={[s.card, { borderColor: t.border }]}>
         <View style={s.deco}>{t.deco.map((d, i) => <Txt key={i} style={s.decoIc}>{d}</Txt>)}</View>
-        <Txt variant="label" center color={t.accent}>Today’s Happiness Challenge {number}</Txt>
+        <Txt variant="label" center color={t.accent}>{heading}</Txt>
         <Txt style={s.hero}>{challenge.emoji}</Txt>
         <Txt variant="h1" center color={t.ink}>{challenge.title}</Txt>
         <View style={[s.panel, { backgroundColor: t.panel, borderColor: t.border }]}>
           <Txt variant="italic" center color={t.ink}>{challenge.description}</Txt>
         </View>
-        <Txt variant="caption" center color={t.accent}>{challenge.category} · {date}</Txt>
+        <Txt variant="caption" center color={t.accent}>Challenge {number} · {challenge.category} · {date}</Txt>
         <Txt variant="script" center color={t.ink} style={s.brand}>{brand}</Txt>
       </LinearGradient>
     </View>

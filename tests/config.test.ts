@@ -24,13 +24,13 @@ test('23 missions, ids 1..23, 6/6/5/6 split, every surprise exists', () => {
   assert.ok(c.secretLetters['shop-letter'] && c.secretPhotos['memory-box'] && c.secretLetters[c.arcade.secretCode.reward.id]);
 });
 
-test('100 unique reasons, 30+ fortunes, 25 bucket items, happiness covers all 7 types', () => {
+test('100 unique reasons, 30+ fortunes, 25 bucket items, happiness covers all 6 types', () => {
   assert.equal(c.reasons.length, 100);
   assert.equal(new Set(c.reasons).size, 100);
   assert.ok(c.fortunes.length >= 30);
   assert.equal(c.bucketList.length, 25);
   const types = new Set(c.happiness.map(h => h.type));
-  for (const t of ['compliment', 'joke', 'love', 'memory', 'challenge', 'question', 'hug']) assert.ok(types.has(t as any), t);
+  for (const t of ['compliment', 'joke', 'love', 'memory', 'question', 'hug']) assert.ok(types.has(t as any), t);
 });
 
 test('quiz & game answers are in range', () => {

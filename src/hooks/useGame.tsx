@@ -3,7 +3,6 @@ import { AppState } from 'react-native';
 import { birthdayConfig as cfg } from '../config/birthdayConfig';
 import type { GameId, GiftId } from '../config/types';
 import * as E from '../services/gameEngine';
-import { deleteChallengeMedia } from '../services/challenge/media';
 import { loadJSON, removeKeys, saveJSON, STORAGE_KEYS } from '../services/storage';
 import { queueProgress, queueProgressReset, scheduleProgressSync, syncProgress } from '../services/cloud/syncService';
 
@@ -138,7 +137,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     assignChallenge: (date, challengeId) => { commit(s => ({ state: E.assignChallenge(s, date, challengeId) })); },
     completeChallenge: input => commit(s => E.completeChallenge(s, input, rules, now())).outcome,
     resetAll: async () => {
-      deleteChallengeMedia();
       await removeKeys([STORAGE_KEYS.game, STORAGE_KEYS.classic]);
       const s = E.seedBucket(E.initialState(), cfg.bucketList);
       ref.current = s;

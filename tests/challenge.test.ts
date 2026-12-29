@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { completeChallenge, hydrate, initialState } from '../src/services/gameEngine.ts';
-import { challengeNumber, selectChallenge, submissionControls } from '../src/services/challenge/selection.ts';
+import { challengeNumber, selectChallenge } from '../src/services/challenge/selection.ts';
 import { buildShareMessage, normaliseWhatsAppNumber, openWhatsApp, shareImage, whatsAppUrls } from '../src/services/challenge/share.ts';
 import { mergeState } from '../backend/src/merge.ts';
 
 (globalThis as any).require = (p: string) => ({ asset: p });
 const { birthdayConfig } = await import('../src/config/birthdayConfig.ts');
-const hc = birthdayConfig.happinessChallenge;
-const list = hc.challenges;
+const mc = birthdayConfig.miniChallenges;
+const list = mc.challenges;
 const rules = { achievementReward: { xp: 50, coins: 10 }, superstarXp: 1500, happinessQueenTaps: 10, museumRooms: 5 };
 const day = (i: number) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10);
 
@@ -16,10 +16,11 @@ test('catalogue: unique ids, valid fields, every category used', () => {
   assert.equal(new Set(list.map(c => c.id)).size, list.length);
   for (const c of list) {
     assert.match(c.id, /^[a-z0-9-]{1,60}$/);
-    assert.ok(c.submissionTypes.length && c.xpReward > 0 && c.xpReward <= 1000, c.id);
+    assert.ok(mc.howTo[c.doWith] && c.xpReward > 0 && c.xpReward <= 1000, c.id);
     assert.doesNotMatch(`${c.description} ${c.successMessage}`, /\b(tum|tumhe|tumhari|tumhara)\b/i, c.id);
   }
   assert.equal(new Set(list.map(c => c.category)).size, 10);
+  assert.ok(birthdayConfig.happiness.every(h => !/mini challenge/i.test(h.text)), 'Make Me Smile has no challenges');
 });
 
 test('selection: stable within a day, rotates daily in order, never repeats back to back', () => {
@@ -40,13 +41,6 @@ test('selection: pinned assignment wins today; inactive and empty catalogues are
   assert.equal(challengeNumber(list, list[2].id), '#003');
 });
 
-test('submission controls follow the challenge types and the feature flags', () => {
-  const voice = list.find(c => c.id === 'favourite-awaaz')!;
-  assert.deepEqual(submissionControls(voice, hc), { text: true, photo: false, audio: true, video: false });
-  assert.equal(submissionControls(voice, { ...hc, enableAudioSubmission: false }).audio, false);
-  assert.deepEqual(submissionControls(list.find(c => c.id === 'pani-break')!, hc), { text: false, photo: false, audio: false, video: false });
-});
-
 test('WhatsApp: number validation, encoding and fallbacks', async () => {
   assert.equal(normaliseWhatsAppNumber('+91 98765-43210'), '919876543210');
   assert.equal(normaliseWhatsAppNumber('0091 9876543210'), '919876543210');
@@ -56,6 +50,8 @@ test('WhatsApp: number validation, encoding and fallbacks', async () => {
   assert.equal(new URL(urls.web).searchParams.get('text'), message);
   assert.ok(urls.app.startsWith('whatsapp://send?phone=919876543210&text='));
   assert.ok(whatsAppUrls(null, 'hi').web.startsWith('https://wa.me/?text='));
+  // step 2 opens the chat with an empty box
+  assert.deepEqual(whatsAppUrls('919876543210', ''), { app: 'whatsapp://send?phone=919876543210', web: 'https://wa.me/919876543210' });
   const opened: string[] = [];
   const noApp = async (u: string) => { if (u.startsWith('whatsapp:')) throw new Error('not installed'); opened.push(u); };
   assert.equal(await openWhatsApp('919876543210', 'hi', noApp, true), 'opened');
@@ -76,11 +72,10 @@ test('share image: errors are reported, previous temp file is removed', async ()
 });
 
 test('completion is idempotent and XP is paid once per day', () => {
-  const input = { date: '2026-12-29', challengeId: 'colour-hunt', xp: 30, text: '  neela  ' };
+  const input = { date: '2026-12-29', challengeId: 'colour-hunt', xp: 30 };
   const a = completeChallenge(initialState(), input, rules, 5);
   assert.equal(a.state.xp, 30);
-  assert.equal(a.state.challengeLog['2026-12-29'].text, 'neela');
-  const b = completeChallenge(a.state, { ...input, text: 'other' }, rules, 9);
+  const b = completeChallenge(a.state, { ...input, challengeId: 'other' }, rules, 9);
   assert.equal(b.outcome.firstTime, false);
   assert.equal(b.state, a.state);
   assert.equal(completeChallenge(a.state, { ...input, date: '2026-12-30' }, rules, 9).state.xp, 60);

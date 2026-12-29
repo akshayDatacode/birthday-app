@@ -77,7 +77,7 @@ export type SecretPhoto = { photo: Img; emoji: string; caption: string; note: st
 export type Exhibit = { photo: Img; emoji: string; title: string; date: string; description: string; note: string };
 export type MuseumRoom = { id: string; emoji: string; title: string; tagline: string; colors: [string, string]; exhibits: Exhibit[] };
 
-export type HappinessType = 'compliment' | 'joke' | 'love' | 'memory' | 'challenge' | 'question' | 'hug';
+export type HappinessType = 'compliment' | 'joke' | 'love' | 'memory' | 'question' | 'hug';
 export type HappinessItem = { type: HappinessType; text: string };
 
 export type VoiceCategory = 'morning' | 'missing' | 'smile' | 'love' | 'hug' | 'night' | 'birthday';
@@ -99,7 +99,8 @@ export type Achievement = { id: AchievementId; emoji: string; title: string; des
 
 export type ScheduleItem = { time: string; title: string; emoji: string; description: string; route: string };
 
-export type SubmissionType = 'text' | 'photo' | 'audio' | 'video' | 'none';
+/** What she uses in WhatsApp to do it ('none' = nothing to send). */
+export type ChallengeTool = 'camera' | 'voice' | 'text' | 'none';
 export type ChallengeCategory =
   | 'Photography' | 'Voice' | 'Funny' | 'Emotional' | 'Creative'
   | 'Music' | 'Mystery' | 'Couple' | 'Memory' | 'Self-care';
@@ -110,7 +111,7 @@ export type Challenge = {
   emoji: string;
   description: string;
   category: ChallengeCategory;
-  submissionTypes: SubmissionType[];
+  doWith: ChallengeTool;
   xpReward: number;
   difficulty: 'easy' | 'medium' | 'special';
   active: boolean;

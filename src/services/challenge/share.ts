@@ -9,7 +9,7 @@ export function normaliseWhatsAppNumber(raw: string): string | null {
 
 export function buildShareMessage(c: { number: string; title: string; emoji: string; description: string; id: string; date: string; nickname: string; brand: string }): string {
   return [
-    '💗 TODAY\'S HAPPINESS CHALLENGE', '',
+    '💗 AAJ MUJHE YE CHALLENGE MILA!', '',
     `Challenge ${c.number}`, `${c.title} ${c.emoji}`, '',
     c.description, '',
     `📅 Date: ${c.date}`,
@@ -19,12 +19,12 @@ export function buildShareMessage(c: { number: string; title: string; emoji: str
   ].join('\n');
 }
 
-/** Without a valid number WhatsApp asks which chat to use. */
+/** Without a valid number WhatsApp asks which chat to use. An empty message just opens the chat. */
 export function whatsAppUrls(number: string | null, message: string) {
-  const text = encodeURIComponent(message);
+  const text = message && `text=${encodeURIComponent(message)}`;
   return {
-    app: `whatsapp://send?${number ? `phone=${number}&` : ''}text=${text}`,
-    web: `https://wa.me/${number ?? ''}?text=${text}`,
+    app: `whatsapp://send?${[number && `phone=${number}`, text].filter(Boolean).join('&')}`,
+    web: `https://wa.me/${number ?? ''}${text && `?${text}`}`,
   };
 }
 

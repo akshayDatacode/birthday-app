@@ -49,7 +49,7 @@ function SmileButton({ onPress }: { onPress: () => void }) {
           <Txt style={{ fontSize: 30 }}>😊</Txt>
           <View style={{ flex: 1 }}>
             <Txt variant="title" color={colors.cream} style={{ fontSize: 19, letterSpacing: 1 }}>MAKE ME SMILE ❤️</Txt>
-            <Txt variant="caption" color={colors.blush}>Today's happiness challenge is waiting</Txt>
+            <Txt variant="caption" color={colors.blush}>Tap for a random dose of happiness</Txt>
           </View>
           <Txt style={{ fontSize: 22, color: colors.cream }}>›</Txt>
         </LinearGradient>
@@ -138,6 +138,7 @@ export default function DashboardScreen() {
   const birthdayLine = days === 0 ? cfg.dashboard.birthdayToday : days > 300 ? cfg.dashboard.afterBirthday : cfg.dashboard.countdown(days);
   const next = useMemo(() => cfg.missions.find(m => !isMissionComplete(state, m.id) && canStartMission(state, m.id)), [state]);
   const bucketDone = (state.bucket ?? []).filter(b => b.done).length;
+  const challengeDone = !!state.challengeLog[dayKey(new Date())];
   const reasons = state.bags.reasons?.history.length ?? 0;
 
   return (
@@ -214,6 +215,7 @@ export default function DashboardScreen() {
         </Animated.View>
 
         <Section title="Play" delay={380}>
+          <Tile wide emoji="💌" title="Mini Challenges" meta={challengeDone ? 'Aaj ka challenge complete ✅' : 'Aaj ka challenge card aapka wait kar raha hai'} href="/mini-challenges" colors={['#FFF4D6', '#F7C6D4']} badge={challengeDone ? undefined : 'Today'} testID="tile-mini-challenges" />
           <Tile wide emoji="🎯" title="Mission 23" meta={`23 surprises, one love story · ${stats.missionsDone}/23 done`} href="/missions" colors={['#FFE4EC', '#F7C6D4']} testID="tile-missions" />
           <Tile wide emoji="🕹️" title="Love Arcade" meta="8 playable mini-games" href="/arcade" colors={['#EDE3FA', '#D1C4E9']} testID="tile-arcade" />
         </Section>

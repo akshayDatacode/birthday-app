@@ -13,11 +13,11 @@ import { haptic } from '../../utils/haptics';
 
 const TYPE: Record<HappinessType, { label: string; emoji: string }> = {
   compliment: { label: 'A compliment', emoji: '🌸' }, joke: { label: 'A silly joke', emoji: '😂' }, love: { label: 'A love note', emoji: '💌' },
-  memory: { label: 'A memory', emoji: '📸' }, challenge: { label: 'Mini challenge', emoji: '🎯' }, question: { label: 'Surprise question', emoji: '❓' }, hug: { label: 'Virtual hug', emoji: '🤗' },
+  memory: { label: 'A memory', emoji: '📸' }, question: { label: 'Surprise question', emoji: '❓' }, hug: { label: 'Virtual hug', emoji: '🤗' },
 };
 
 /** "MAKE ME SMILE ❤️": a gift box that bursts into a random happiness (no repeats until all are seen). */
-export default function BonusSmileScreen() {
+export default function HappinessScreen() {
   const router = useRouter();
   const { state, draw, smile } = useGame();
   const [item, setItem] = useState<number | null>(null);
@@ -45,7 +45,7 @@ export default function BonusSmileScreen() {
       {burst > 0 && <Confetti key={burst} originY={0.4} />}
       <Animated.View entering={ZoomIn.springify().damping(15)} style={s.card}>
         <LinearGradient colors={gradients.blush} style={s.head}>
-          <Txt variant="label">Bonus smile</Txt>
+          <Txt variant="label">Make me smile</Txt>
           <Txt variant="h1" center>{h ? `${TYPE[h.type].emoji} ${TYPE[h.type].label}` : 'A little happiness, just for you'}</Txt>
         </LinearGradient>
         <View style={s.body}>
