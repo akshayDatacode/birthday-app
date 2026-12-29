@@ -6,7 +6,9 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { IsInt, IsObject, IsString, IsUUID, MaxLength, Min, MinLength } from 'class-validator';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Pool } from 'pg';
-import jwt from 'jsonwebtoken';
+import * as jwt from 'jsonwebtoken';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { arrayValues, isChallengeRecord, isObject, mergeState, objectKeys, stringValues } from './merge';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5, idleTimeoutMillis: 30_000 });
 const secret = () => { if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters'); return process.env.JWT_SECRET; };
@@ -86,6 +88,9 @@ class ProgressController {
       for (const id of missions) await client.query("INSERT INTO mission_progress(user_id,mission_id,status) VALUES($1,$2,'completed') ON CONFLICT(user_id,mission_id) DO NOTHING", [req.userId,id]);
       for (const id of rewards) await client.query('INSERT INTO user_rewards(user_id,reward_id,is_unlocked,unlocked_at) VALUES($1,$2,true,now()) ON CONFLICT(user_id,reward_id) DO UPDATE SET is_unlocked=true,unlocked_at=COALESCE(user_rewards.unlocked_at,now())', [req.userId,id]);
       for (const id of letters) await client.query('INSERT INTO revealed_letters(user_id,letter_id) VALUES($1,$2) ON CONFLICT(user_id,letter_id) DO NOTHING', [req.userId,id]);
+      for (const [date, r] of Object.entries(isObject(merged.challengeLog) ? merged.challengeLog : {})) {
+        if (isChallengeRecord(date, r)) await client.query("INSERT INTO user_challenge_progress(user_id,challenge_id,challenge_date,status,submission_text,completed_at) VALUES($1,$2,$3,'completed',$4,to_timestamp($5::double precision/1000)) ON CONFLICT(user_id,challenge_id,challenge_date) DO NOTHING", [req.userId,r.challengeId,date,r.text ?? null,r.completedAt]);
+      }
       const xp = Math.min(2_147_483_647, Math.max(0, Math.trunc(Math.max(Number(old.xp)||0, Number(merged.xp)||0)))); merged.xp = xp;
       const updated = await client.query('UPDATE user_progress SET state=$2::jsonb,total_xp=$3,completed_missions=$4,unlocked_rewards=$5,version=version+1,last_active_at=now(),updated_at=now() WHERE user_id=$1 RETURNING version', [req.userId,JSON.stringify(merged),xp,missions.length,rewards.length]);
       await client.query("INSERT INTO user_activities(user_id,activity_type,activity_reference) VALUES($1,'sync',$2)", [req.userId,body.deviceId]);
@@ -99,6 +104,7 @@ class ProgressController {
       await client.query('DELETE FROM mission_progress WHERE user_id=$1', [req.userId]);
       await client.query('DELETE FROM user_rewards WHERE user_id=$1', [req.userId]);
       await client.query('DELETE FROM revealed_letters WHERE user_id=$1', [req.userId]);
+      await client.query('DELETE FROM user_challenge_progress WHERE user_id=$1', [req.userId]);
       const { rows } = await client.query("UPDATE user_progress SET state='{}'::jsonb,total_xp=0,completed_missions=0,unlocked_rewards=0,version=version+1,last_active_at=now(),updated_at=now() WHERE user_id=$1 RETURNING version", [req.userId]);
       await client.query("INSERT INTO user_activities(user_id,activity_type) VALUES($1,'reset')", [req.userId]);
       await client.query('COMMIT'); return { version: Number(rows[0]?.version ?? 0) };
@@ -122,6 +128,14 @@ class MissionsController {
     return { missionId: id, completed: true, firstCompletion: rows.length === 1 };
   }
 }
+@Controller('api/challenges') @UseGuards(AuthGuard)
+class ChallengesController {
+  // Completion itself goes through PUT /api/progress, so offline retries stay idempotent in one place.
+  @Get('history') async history(@Req() req: AuthedRequest) {
+    const { rows } = await pool.query('SELECT challenge_id AS "challengeId",to_char(challenge_date,\'YYYY-MM-DD\') AS date,status,submission_text AS "submissionText",completed_at AS "completedAt" FROM user_challenge_progress WHERE user_id=$1 ORDER BY challenge_date DESC LIMIT 400', [req.userId]);
+    return rows;
+  }
+}
 @Controller('api/rewards') @UseGuards(AuthGuard)
 class RewardsController {
   @Get() async list(@Req() req: AuthedRequest) { const { rows } = await pool.query('SELECT reward_id AS id,is_unlocked AS "isUnlocked",unlocked_at AS "unlockedAt" FROM user_rewards WHERE user_id=$1 AND is_unlocked=true ORDER BY unlocked_at', [req.userId]); return rows; }
@@ -143,27 +157,13 @@ class LettersController {
   }
 }
 
-function isObject(value: unknown): value is Record<string, unknown> { return !!value && typeof value === 'object' && !Array.isArray(value); }
-function objectKeys(value: unknown): string[] { return isObject(value) ? Object.keys(value) : []; }
-function arrayValues(value: unknown): Array<string | number> { return Array.isArray(value) ? value.filter((item): item is string | number => typeof item === 'string' || typeof item === 'number') : []; }
-function stringValues(value: unknown): string[] { return arrayValues(value).filter((item): item is string => typeof item === 'string'); }
-function mergeState(old: Record<string, unknown>, incoming: Record<string, unknown>, acceptMutable: boolean) {
-  const merged: Record<string, unknown> = acceptMutable ? { ...old, ...incoming } : { ...incoming, ...old };
-  for (const key of ['missions','achievements','purchases','bags','games']) {
-    const a = isObject(old[key]) ? old[key] as Record<string, unknown> : {}; const b = isObject(incoming[key]) ? incoming[key] as Record<string, unknown> : {};
-    merged[key] = acceptMutable ? { ...a, ...b } : { ...b, ...a };
-    if (key === 'missions' || key === 'achievements') for (const id of Object.keys(a)) if (id in b) (merged[key] as Record<string, unknown>)[id] = Math.max(Number(a[id])||0, Number(b[id])||0);
-  }
-  for (const key of ['unlockedLetters','unlockedPhotos','unlockedNotes','rewardedGames','museumVisited','timelineSeen']) merged[key] = [...new Set([...arrayValues(old[key]), ...arrayValues(incoming[key])])];
-  if (!acceptMutable) for (const key of ['bucket','bucketTop','dreamDate','adventure','dailyClaimed','perfectQuiz','secretCracked','smiles']) merged[key] = old[key] ?? incoming[key];
-  merged.xp = Math.max(Number(old.xp)||0, Number(incoming.xp)||0); merged.coins = Math.max(Number(old.coins)||0, Number(incoming.coins)||0);
-  return merged;
-}
-
-@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 90 }])], controllers: [HealthController, UsersController, ProgressController, MissionsController, RewardsController, LettersController], providers: [AuthGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }] }) class AppModule {}
+@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 90 }])], controllers: [HealthController, UsersController, ProgressController, MissionsController, RewardsController, LettersController, ChallengesController], providers: [AuthGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }] }) class AppModule {}
 async function bootstrap() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required'); secret();
-  const app = await NestFactory.create(AppModule); app.setGlobalPrefix(''); app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
+  const app = await NestFactory.create<NestExpressApplication>(AppModule); app.setGlobalPrefix('');
+  // the synced state grows by one challenge record a day
+  app.useBodyParser('json', { limit: '1mb' });
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   app.enableCors({ origin: (process.env.CORS_ORIGIN ?? '').split(',').filter(Boolean), methods: ['GET','POST','PUT','OPTIONS'], allowedHeaders: ['Content-Type','Authorization'] });
   app.use(require('helmet')()); await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
 }

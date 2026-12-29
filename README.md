@@ -10,6 +10,14 @@ Edit **only** `src/config/birthdayConfig.ts`: names, messages, 100 reasons, quiz
 - Add the file *before* writing the `require(...)`. A missing file breaks the build.
 - Run `npm test` after editing. It catches typos such as broken letter/photo ids or out-of-range answers.
 
+### Today's Happiness Challenge
+Everything is in `happinessChallenge` in `src/config/birthdayConfig.ts`: the challenge list, replies, XP and on/off flags.
+
+- **WhatsApp number:** replace `91XXXXXXXXXX` with country code + number. Until then WhatsApp opens and asks which chat to use.
+- **Challenges:** one per local calendar day, in list order. Set `active: false` to skip one. Don't change an `id` that has been used: history refers to it.
+- **Media** stays on the phone and is never uploaded. The web version keeps text only.
+- Recording needs a new build (`RECORD_AUDIO` permission and native modules were added).
+
 ## Run
 ```bash
 nvm use 24          # Expo SDK 58 needs Node 22.13+
@@ -69,6 +77,7 @@ All routes are under `/api`. Authenticated routes require `Authorization: Bearer
 | `GET /health` | Database-backed health check for deployment probes. |
 | `GET /missions/progress` | List completed missions. |
 | `POST /missions/:missionId/complete` | Complete once; returns `firstCompletion` false for duplicate requests. |
+| `GET /challenges/history` | List the owner’s completed happiness challenges. Completion itself syncs through `PUT /progress`. |
 | `GET /rewards` | List unlocked rewards. |
 | `POST /rewards/:rewardId/unlock` | Idempotently unlock a reward. |
 | `GET /letters/revealed` | List revealed letters. |

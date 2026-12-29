@@ -8,9 +8,9 @@ async function run() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5 });
   try {
     await pool.query('CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-    const name = '001_initial';
-    const { rowCount } = await pool.query('SELECT name FROM schema_migrations WHERE name = $1', [name]);
-    if (!rowCount) {
+    for (const name of ['001_initial', '002_happiness_challenges']) {
+      const { rowCount } = await pool.query('SELECT name FROM schema_migrations WHERE name = $1', [name]);
+      if (rowCount) continue;
       const client = await pool.connect();
       try { await client.query('BEGIN'); await client.query(readFileSync(join(process.cwd(), 'src/migrations', `${name}.sql`), 'utf8')); await client.query('INSERT INTO schema_migrations(name) VALUES ($1)', [name]); await client.query('COMMIT'); }
       catch (error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }

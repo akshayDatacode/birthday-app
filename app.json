@@ -28,7 +28,9 @@
       [
         "expo-audio",
         {
-          "recordAudioAndroid": false, "enableBackgroundPlayback": false
+          "recordAudioAndroid": true,
+          "microphonePermission": "Sirf jab aap voice note record karte hain, tab microphone chahiye.",
+          "enableBackgroundPlayback": false
         }
       ],
       [
@@ -37,6 +39,15 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "backgroundColor": "#FBD3E0"
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Sirf aapki chuni hui photo ya video dekhne ke liye.",
+          "cameraPermission": false,
+          "microphonePermission": "Sirf jab aap voice note record karte hain, tab microphone chahiye."
         }
       ]
     ],

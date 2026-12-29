@@ -67,5 +67,12 @@ export async function syncProgress(local: GameState): Promise<GameState | null> 
   })();
   return active;
 }
+export type SyncState = 'local' | 'pending' | 'synced';
+/** 'local' = no cloud configured (or never reached yet); 'pending' = changes wait in the outbox. */
+export async function getSyncState(): Promise<SyncState> {
+  if (!process.env.EXPO_PUBLIC_API_URL) return 'local';
+  if (await loadJSON(OUTBOX)) return 'pending';
+  return (await loadJSON<number>(VERSION)) ? 'synced' : 'local';
+}
 export async function getSyncVersion() { return loadJSON<number>(VERSION); }
 export async function clearSyncQueue() { await saveJSON(OUTBOX, null); }

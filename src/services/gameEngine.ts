@@ -46,13 +46,29 @@ export type GameState = {
   adventure: string | null;
   dailyClaimed: string | null;
   timelineSeen: number[];
+  /** today's pinned happiness challenge, so it never changes within a day */
+  challengeDaily: ChallengeAssignment | null;
+  /** local day key -> completed happiness challenge (one per day) */
+  challengeLog: Record<string, ChallengeRecord>;
+};
+
+export type ChallengeAssignment = { date: string; challengeId: string };
+export type SubmissionMedia = { type: 'photo' | 'audio' | 'video'; uri: string };
+export type ChallengeRecord = {
+  challengeId: string;
+  date: string;
+  completedAt: number;
+  xp: number;
+  text?: string;
+  /** a file on the device that completed it: never uploaded */
+  media?: SubmissionMedia;
 };
 
 export const initialState = (): GameState => ({
   v: 1, xp: 0, coins: 0, missions: {}, games: {}, rewardedGames: [], achievements: {}, purchases: {},
   unlockedLetters: [], unlockedPhotos: [], unlockedNotes: [], bags: {}, museumVisited: [], smiles: 0,
   perfectQuiz: false, secretCracked: false, bucket: null, bucketTop: [], dreamDate: null, adventure: null,
-  dailyClaimed: null, timelineSeen: [],
+  dailyClaimed: null, timelineSeen: [], challengeDaily: null, challengeLog: {},
 });
 
 /** Merge whatever was stored (possibly an older/partial shape) onto a fresh state. */
@@ -80,6 +96,8 @@ export function hydrate(raw: unknown): GameState {
     bucketTop: Array.isArray(r.bucketTop) ? r.bucketTop : [],
     timelineSeen: Array.isArray(r.timelineSeen) ? r.timelineSeen : [],
     bucket: Array.isArray(r.bucket) ? r.bucket : null,
+    challengeDaily: r.challengeDaily && typeof r.challengeDaily.date === 'string' && typeof r.challengeDaily.challengeId === 'string' ? r.challengeDaily : null,
+    challengeLog: r.challengeLog && typeof r.challengeLog === 'object' && !Array.isArray(r.challengeLog) ? { ...r.challengeLog } : {},
   };
 }
 
@@ -248,6 +266,27 @@ export function purchase(s: GameState, gift: ShopGift, now: number, opts: { myst
   if (gift.id === 'love-letter') state = unlockLetter(state, 'shop-letter');
   if (gift.id === 'memory-box') state = unlockPhoto(state, 'memory-box');
   return { ok: true, state };
+}
+
+// ───────────────────────────── happiness challenge ─────────────────────────────
+
+export const MAX_CHALLENGE_TEXT = 500;
+
+export function assignChallenge(s: GameState, date: string, challengeId: string): GameState {
+  if (s.challengeDaily?.date === date && s.challengeDaily.challengeId === challengeId) return s;
+  return { ...s, challengeDaily: { date, challengeId } };
+}
+
+/** Completes the challenge of one day. A second call for the same day changes nothing and pays nothing. */
+export function completeChallenge(s: GameState, input: { date: string; challengeId: string; xp: number; text?: string; media?: SubmissionMedia }, rules: Rules, now: number): { state: GameState; outcome: Outcome } {
+  if (s.challengeLog[input.date]) return { state: s, outcome: noGain(false) };
+  const text = input.text?.trim().slice(0, MAX_CHALLENGE_TEXT);
+  const record: ChallengeRecord = {
+    challengeId: input.challengeId, date: input.date, completedAt: now, xp: input.xp,
+    ...(text ? { text } : {}), ...(input.media ? { media: input.media } : {}),
+  };
+  const state = { ...s, xp: s.xp + input.xp, challengeLog: { ...s.challengeLog, [input.date]: record } };
+  return withAchievements(state, { firstTime: true, xp: input.xp, coins: 0, achievements: [] }, rules, now);
 }
 
 // ───────────────────────────── bucket list ─────────────────────────────

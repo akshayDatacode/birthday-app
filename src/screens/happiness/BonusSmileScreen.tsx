@@ -17,7 +17,7 @@ const TYPE: Record<HappinessType, { label: string; emoji: string }> = {
 };
 
 /** "MAKE ME SMILE ❤️": a gift box that bursts into a random happiness (no repeats until all are seen). */
-export default function HappinessScreen() {
+export default function BonusSmileScreen() {
   const router = useRouter();
   const { state, draw, smile } = useGame();
   const [item, setItem] = useState<number | null>(null);
@@ -45,7 +45,7 @@ export default function HappinessScreen() {
       {burst > 0 && <Confetti key={burst} originY={0.4} />}
       <Animated.View entering={ZoomIn.springify().damping(15)} style={s.card}>
         <LinearGradient colors={gradients.blush} style={s.head}>
-          <Txt variant="label">Make me smile</Txt>
+          <Txt variant="label">Bonus smile</Txt>
           <Txt variant="h1" center>{h ? `${TYPE[h.type].emoji} ${TYPE[h.type].label}` : 'A little happiness, just for you'}</Txt>
         </LinearGradient>
         <View style={s.body}>

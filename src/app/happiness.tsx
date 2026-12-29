@@ -1,1 +1,1 @@
-export { default } from '../screens/happiness/HappinessScreen';
+export { default } from '../screens/happiness/ChallengeScreen';

@@ -49,7 +49,7 @@ function SmileButton({ onPress }: { onPress: () => void }) {
           <Txt style={{ fontSize: 30 }}>😊</Txt>
           <View style={{ flex: 1 }}>
             <Txt variant="title" color={colors.cream} style={{ fontSize: 19, letterSpacing: 1 }}>MAKE ME SMILE ❤️</Txt>
-            <Txt variant="caption" color={colors.blush}>Tap for a random dose of happiness</Txt>
+            <Txt variant="caption" color={colors.blush}>Today's happiness challenge is waiting</Txt>
           </View>
           <Txt style={{ fontSize: 22, color: colors.cream }}>›</Txt>
         </LinearGradient>

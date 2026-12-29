@@ -98,3 +98,24 @@ export type AchievementId =
 export type Achievement = { id: AchievementId; emoji: string; title: string; description: string };
 
 export type ScheduleItem = { time: string; title: string; emoji: string; description: string; route: string };
+
+export type SubmissionType = 'text' | 'photo' | 'audio' | 'video' | 'none';
+export type ChallengeCategory =
+  | 'Photography' | 'Voice' | 'Funny' | 'Emotional' | 'Creative'
+  | 'Music' | 'Mystery' | 'Couple' | 'Memory' | 'Self-care';
+export type Challenge = {
+  /** stable id: never rename or reuse it once shipped (history points at it) */
+  id: string;
+  title: string;
+  emoji: string;
+  description: string;
+  category: ChallengeCategory;
+  submissionTypes: SubmissionType[];
+  xpReward: number;
+  difficulty: 'easy' | 'medium' | 'special';
+  active: boolean;
+  hint?: string;
+  successMessage?: string;
+  tags?: string[];
+};
+export type ShareTheme = 'love' | 'fun' | 'mystery';

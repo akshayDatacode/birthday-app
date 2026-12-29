@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { birthdayConfig as cfg } from '../config/birthdayConfig';
 import type { GameId, GiftId } from '../config/types';
 import * as E from '../services/gameEngine';
+import { deleteChallengeMedia } from '../services/challenge/media';
 import { loadJSON, removeKeys, saveJSON, STORAGE_KEYS } from '../services/storage';
 import { queueProgress, queueProgressReset, scheduleProgressSync, syncProgress } from '../services/cloud/syncService';
 
@@ -38,6 +39,8 @@ type GameCtx = {
   setDreamDate: (choices: string[]) => void;
   setAdventure: (a: string) => void;
   unlockLetter: (id: string) => void;
+  assignChallenge: (date: string, challengeId: string) => void;
+  completeChallenge: (input: Parameters<typeof E.completeChallenge>[1]) => E.Outcome;
   resetAll: () => Promise<void>;
 };
 
@@ -132,7 +135,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     setDreamDate: choices => { commit(s => ({ state: { ...s, dreamDate: choices } })); },
     setAdventure: a => { commit(s => ({ state: { ...s, adventure: a } })); },
     unlockLetter: id => { commit(s => ({ state: E.unlockLetter(s, id) })); },
+    assignChallenge: (date, challengeId) => { commit(s => ({ state: E.assignChallenge(s, date, challengeId) })); },
+    completeChallenge: input => commit(s => E.completeChallenge(s, input, rules, now())).outcome,
     resetAll: async () => {
+      deleteChallengeMedia();
       await removeKeys([STORAGE_KEYS.game, STORAGE_KEYS.classic]);
       const s = E.seedBucket(E.initialState(), cfg.bucketList);
       ref.current = s;

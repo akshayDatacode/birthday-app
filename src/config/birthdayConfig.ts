@@ -11,7 +11,7 @@
 // ║     first, then the require().                                               ║
 // ╚══════════════════════════════════════════════════════════════════════════════╝
 import type {
-  Achievement, Exhibit, Gift, HappinessItem, Img, Mission, MuseumRoom, Quiz, QuizId,
+  Achievement, Challenge, Exhibit, Gift, HappinessItem, Img, Mission, MuseumRoom, Quiz, QuizId,
   ScheduleItem, SecretLetter, SecretPhoto, VoiceCategory, VoiceNote,
 } from './types';
 
@@ -644,6 +644,88 @@ export const birthdayConfig = {
     { type: 'hug', text: '🧸 Teddy hug activated. Isme pyaar zyada hai, roo kam.' },
     { type: 'hug', text: '🤗 Phone ko seene se lagao. Ho gaya hug. Science hai ye.' },
   ] as HappinessItem[],
+
+  // ──────────────────────── 9b. TODAY'S HAPPINESS CHALLENGE ────────────────────────
+  happinessChallenge: {
+    /** International format, digits only (e.g. 91 then 10 digits). Leave the X's until you add the real number. */
+    whatsappNumber: '91XXXXXXXXXX',
+    enableWhatsAppSharing: true,
+    enableTextSubmission: true,
+    enablePhotoSubmission: true,
+    enableAudioSubmission: true,
+    enableVideoSubmission: true,
+    enableXp: true,
+    /** keeps the old gift-box surprises reachable (they also count towards "Happiness Queen") */
+    enableBonusSmile: true,
+
+    title: 'Today\'s Happiness Challenge 💗',
+    tagline: 'One little challenge. One beautiful memory. One reason to smile.',
+    nickname: 'Buggu',
+    brand: 'A Little World of You',
+    replies: [
+      'Aapne aaj ka din thoda aur pyaara bana diya ❤️',
+      'Proud of you! Aapki smile hi mera reward hai 😊',
+      'Mission done! Aap sach mein kamaal hain ✨',
+      'Aise hi muskuraate rahiye, Su 🌸',
+    ],
+
+    // One per day, in this order. Set active: false to skip one. Never change an id.
+    challenges: [
+      { id: 'favourite-awaaz', title: 'Meri Favourite Awaaz', emoji: '🎙️', category: 'Voice', difficulty: 'medium', xpReward: 40, submissionTypes: ['audio', 'text'], active: true,
+        description: 'Buggu ke liye ek short voice note record kijiye aur apne din ki sabse achhi baat share kijiye.',
+        hint: 'Bas 20 second bhi kaafi hain.',
+        successMessage: 'Aapki awaaz wala moment yaadon mein jud gaya! 🎙️' },
+      { id: 'chhoti-khushi', title: 'Aaj Ki Chhoti Khushi', emoji: '🌼', category: 'Self-care', difficulty: 'easy', xpReward: 30, submissionTypes: ['text'], active: true,
+        description: 'Aaj ki teen chhoti cheezein likhiye jinhone aapko khush kiya.',
+        successMessage: 'Aapki teen khushiyan sambhal kar rakh li gayi hain 🌼' },
+      { id: 'colour-hunt', title: 'Colour Hunt', emoji: '🎨', category: 'Photography', difficulty: 'easy', xpReward: 30, submissionTypes: ['photo', 'text'], active: true,
+        description: 'Apne aas-paas apne favourite colour ki koi cheez dhoondhiye aur uski photo lijiye.',
+        successMessage: 'Aaj ki photo happiness collection mein save ho gayi! ❤️' },
+      { id: 'buggu-quiz', title: 'Buggu Quiz', emoji: '❓', category: 'Couple', difficulty: 'easy', xpReward: 30, submissionTypes: ['text', 'none'], active: true,
+        description: 'Buggu se ek mazedaar sawaal poochiye. Jitna ajeeb, utna achha.',
+        successMessage: 'Sawaal tayyar hai. Ab Buggu ki baari sochne ki! 😄' },
+      { id: 'memory-lane', title: 'Memory Lane', emoji: '📸', category: 'Memory', difficulty: 'medium', xpReward: 40, submissionTypes: ['text', 'photo'], active: true,
+        description: 'Apni ek favourite happy memory yaad kijiye aur chaahein to likhiye ya photo jodiye.',
+        successMessage: 'Ye memory favourite collection mein jayegi.' },
+      { id: 'tiny-artist', title: 'Tiny Artist', emoji: '✏️', category: 'Creative', difficulty: 'easy', xpReward: 30, submissionTypes: ['photo', 'none'], active: true,
+        description: 'Ek chhota sa dil draw kijiye. Chaahein to uski photo share kijiye.',
+        successMessage: 'Madam artist, aapka dil-art kamaal hai! 🎨' },
+      { id: 'song-of-the-day', title: 'Song of the Day', emoji: '🎵', category: 'Music', difficulty: 'easy', xpReward: 30, submissionTypes: ['text'], active: true,
+        description: 'Aaj ke mood se match karta hua ek gaana chuniye aur uska naam likhiye.',
+        successMessage: 'Aaj ka soundtrack set ho gaya 🎶' },
+      { id: 'movie-mood', title: 'Mood Ka Movie Title', emoji: '🎬', category: 'Funny', difficulty: 'easy', xpReward: 30, submissionTypes: ['text'], active: true,
+        description: 'Apne aaj ke mood ko ek Bollywood movie ka title dijiye.',
+        successMessage: 'Madam, aapki comedy dangerous level par hai! 😂' },
+      { id: 'mystery-object', title: 'Mystery Object', emoji: '🕵️', category: 'Mystery', difficulty: 'medium', xpReward: 40, submissionTypes: ['photo'], active: true,
+        description: 'Apne room ki sabse random cheez ki close-up photo lijiye. Buggu ko pehchanna hoga ki ye kya hai.',
+        hint: 'Jitna zoom, utna mystery.',
+        successMessage: 'Mystery set ho gayi. Guess karna aasaan nahi hoga! 🔮' },
+      { id: 'gratitude-note', title: 'Ek Pyaara Shukriya', emoji: '💌', category: 'Emotional', difficulty: 'easy', xpReward: 30, submissionTypes: ['text', 'audio'], active: true,
+        description: 'Kisi ek insaan ya cheez ko shukriya kahiye jisne aapka din aasaan banaya.',
+        successMessage: 'Shukriya likhne wala dil sabse khoobsurat hota hai 💗' },
+      { id: 'funny-voice', title: 'Cartoon Awaaz', emoji: '🎤', category: 'Funny', difficulty: 'easy', xpReward: 30, submissionTypes: ['audio', 'video'], active: true,
+        description: 'Kisi cartoon character ki awaaz mein "Hello Buggu" boliye.',
+        successMessage: 'Ye awaaz to award jeet sakti hai! 😂' },
+      { id: 'pani-break', title: 'Aaraam Wala Break', emoji: '🍵', category: 'Self-care', difficulty: 'easy', xpReward: 20, submissionTypes: ['none'], active: true,
+        description: 'Ek glass pani lijiye, teen gehri saans lijiye aur ek minute sirf apne liye nikaliye.',
+        successMessage: 'Apna khayal rakhne ke liye aapko full marks 🌿' },
+      { id: 'smile-selfie', title: 'Smile Wali Selfie', emoji: '🤳', category: 'Photography', difficulty: 'easy', xpReward: 30, submissionTypes: ['photo', 'none'], active: true,
+        description: 'Apni sabse badi smile ke saath ek selfie chuniye. Sirf aapke liye bhi ho sakti hai.',
+        successMessage: 'Ye smile dekh kar din ban jaaye ❤️' },
+      { id: 'future-date', title: 'Sapno Wali Date', emoji: '🌙', category: 'Couple', difficulty: 'medium', xpReward: 40, submissionTypes: ['text'], active: true,
+        description: 'Likhiye ki aapki perfect ghar wali date kaisi hogi. Koi kharcha nahi, bas imagination.',
+        successMessage: 'Plan note ho gaya. Sapne aise hi shuru hote hain ✨' },
+      { id: 'happy-dance', title: '10 Second Dance', emoji: '💃', category: 'Funny', difficulty: 'special', xpReward: 50, submissionTypes: ['video', 'none'], active: true,
+        description: 'Apne favourite gaane par 10 second dance kijiye. Video banana bilkul optional hai.',
+        successMessage: 'Dance floor aapka tha, hai aur rahega! 💃' },
+      { id: 'self-compliment', title: 'Khud Ko Compliment', emoji: '🪞', category: 'Self-care', difficulty: 'easy', xpReward: 30, submissionTypes: ['text', 'none'], active: true,
+        description: 'Mirror mein dekh kar khud ko ek sachha compliment dijiye, aur chaahein to yahan likhiye.',
+        successMessage: 'Bilkul sahi kaha aapne. Buggu bhi agree karega 👑' },
+      { id: 'sky-photo', title: 'Aaj Ka Aasmaan', emoji: '☁️', category: 'Photography', difficulty: 'easy', xpReward: 30, submissionTypes: ['photo', 'text'], active: true,
+        description: 'Khidki se aaj ke aasmaan ki ek photo lijiye aur use ek naam dijiye.',
+        successMessage: 'Aaj ka aasmaan ab aapki yaadon mein hai ☁️' },
+    ] as Challenge[],
+  },
 
   // ──────────────────────────── 10. FORTUNE TELLER ────────────────────────────
   fortunes: [

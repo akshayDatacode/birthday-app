@@ -43,7 +43,7 @@ function Navigator({ fontsReady }: { fontsReady: boolean }) {
     <>
       <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', contentStyle: { backgroundColor: colors.cream } }}>
         <Stack.Screen name="index" options={{ animation: 'fade' }} />
-        <Stack.Screen name="happiness" options={{ presentation: 'transparentModal', animation: 'fade' }} />
+        <Stack.Screen name="smile-bonus" options={{ presentation: 'transparentModal', animation: 'fade' }} />
       </Stack>
       <AchievementToast />
     </>
