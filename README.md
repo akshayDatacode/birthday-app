@@ -43,7 +43,7 @@ The mobile app talks only to the NestJS API. Keep `DATABASE_URL` and `JWT_SECRET
 ### API setup
 
 1. Create a Neon PostgreSQL database and copy its pooled connection string (`-pooler` hostname). Use TLS and keep the URL private.
-2. In `backend/`, copy `.env.example` to `.env`, set `DATABASE_URL`, a random `JWT_SECRET` with at least 32 characters, `PORT=3000`, and an exact comma-separated `CORS_ORIGIN` allowlist.
+2. In `backend/`, copy `.env.example` to `.env`, set `DATABASE_URL` and a random `JWT_SECRET` with at least 32 characters. CORS is temporarily open to browser origins in every environment; restore an exact comma-separated `CORS_ORIGIN` allowlist before production use.
 3. Install and run the API with Node 22.13 or newer:
 
    ```sh

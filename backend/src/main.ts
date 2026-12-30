@@ -281,7 +281,8 @@ async function bootstrap() {
   // the synced state grows by one challenge record a day
   app.useBodyParser('json', { limit: '1mb' });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
-  app.enableCors({ origin: (process.env.CORS_ORIGIN ?? '').split(',').filter(Boolean), methods: ['GET','POST','PUT','OPTIONS'], allowedHeaders: ['Content-Type','Authorization'] });
+  // Temporary development bypass: reflect any requesting origin in every environment.
+  app.enableCors({ origin: true, methods: ['GET','POST','PUT','OPTIONS'], allowedHeaders: ['Content-Type','Authorization'] });
   app.use(require('helmet')());
   const openApiConfig = new DocumentBuilder().setTitle('A Little World API').setDescription('Authentication, couple pairing, and existing app APIs.').setVersion('1.0.0').addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }, 'access-token').build();
   SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, openApiConfig));
