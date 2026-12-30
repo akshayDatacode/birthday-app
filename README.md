@@ -81,7 +81,7 @@ All routes are under `/api`. Authenticated routes require `Authorization: Bearer
 | `POST /auth/register` | Create an account using `{ phoneNumber, password }`; returns a JWT. |
 | `POST /auth/login` | Authenticate using `{ phoneNumber, password }`; returns a JWT. |
 | `POST /couples/invitations` | Authenticated user creates a couple and invitation with `{ name }`, or rotates the owner’s pending invitation. |
-| `POST /couples/invitations/accept` | Authenticated user joins through `{ inviteCode }`; invite is single-use and expires after 24 hours. |
+| `POST /couples/invitations/accept` | Authenticated user joins through `{ inviteCode }`; invite is single-use and expires after 24 hours. If the caller is still alone in a couple they created, that couple is replaced. |
 | `GET /couples/current` | Return the caller’s couple and members, or `{ "couple": null }` before pairing. |
 | `POST /users/register` | Register/reconnect a device using `{ userId, recoverySecret }`; returns a JWT. |
 | `POST /users/recover` | Verify the same recovery credentials and issue a token. |

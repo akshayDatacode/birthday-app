@@ -69,7 +69,13 @@ function Pairing({ userId }: { userId: string | null }) {
     );
   }
   if (!couple) return <><CreateCouple onCreate={invite} /><Txt variant="label" center>or</Txt><JoinCouple onAccept={accept} /></>;
-  if (!paired) return <Waiting couple={couple} invitation={invitation} onRotate={() => invite()} />;
+  if (!paired) return (
+    <>
+      <Waiting couple={couple} invitation={invitation} onRotate={() => invite()} />
+      <Txt variant="label" center>or</Txt>
+      <JoinCouple onAccept={accept} replaces={couple.name} />
+    </>
+  );
   return (
     <>
       {justPaired ? <Confetti originY={0.3} /> : null}
@@ -115,12 +121,13 @@ function CreateCouple({ onCreate }: { onCreate: (name: string) => Promise<void> 
   );
 }
 
-function JoinCouple({ onAccept }: { onAccept: (code: string) => Promise<void> }) {
+function JoinCouple({ onAccept, replaces }: { onAccept: (code: string) => Promise<void>; replaces?: string }) {
   const [code, setCode] = useState('');
   const { busy, error, submit } = useSubmit();
   return (
     <GlassCard strong style={s.card}>
       <Txt variant="title">Join your partner</Txt>
+      <Txt variant="small">{replaces ? `Did your partner send you a code too? Paste it here to join them. Their couple replaces "${replaces}", and your own code stops working.` : 'Did your partner send you a code? Paste it here to become a couple.'}</Txt>
       <Field label="Invite code" value={code} onChangeText={setCode} autoCapitalize="none" placeholder="Paste the code you received" error={error} testID="invite-code" />
       <Button variant="gold" label={busy ? 'Joining…' : 'Join'} icon="💞" disabled={busy} onPress={() => submit(inviteCodeError(code), () => onAccept(code.trim()))} testID="join-couple" />
     </GlassCard>

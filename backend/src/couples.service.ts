@@ -53,8 +53,12 @@ export class CouplesService {
         }
         if (invitation.createdByUserId === userId) throw new ConflictException('The invitation creator cannot accept their own invitation.');
 
-        const existingMembership = await tx.coupleMembership.findUnique({ where: { userId }, select: { id: true } });
-        if (existingMembership) throw new ConflictException('This user already belongs to a couple.');
+        const existingMembership = await tx.coupleMembership.findUnique({ where: { userId }, select: { coupleId: true } });
+        if (existingMembership) {
+          // Both partners may have created a couple. One still waiting alone is replaced by the partner's.
+          const ownCount = await tx.coupleMembership.count({ where: { coupleId: existingMembership.coupleId } });
+          if (existingMembership.coupleId === invitation.coupleId || ownCount !== 1) throw new ConflictException('This user already belongs to a couple.');
+        }
         const memberCount = await tx.coupleMembership.count({ where: { coupleId: invitation.coupleId } });
         if (memberCount >= 2) throw new ConflictException('This couple already has two members.');
 
@@ -63,6 +67,8 @@ export class CouplesService {
           data: { acceptedAt: new Date(), acceptedByUserId: userId },
         });
         if (claimed.count !== 1) throw new NotFoundException('Invitation is invalid or expired.');
+        // Cascades to the old membership and its invitations, so the user's own code stops working.
+        if (existingMembership) await tx.couple.delete({ where: { id: existingMembership.coupleId } });
         await tx.coupleMembership.create({ data: { coupleId: invitation.coupleId, userId, role: 'member' } });
         const couple = await tx.couple.findUniqueOrThrow({
           where: { id: invitation.coupleId },
@@ -90,5 +96,9 @@ export class CouplesService {
   }
 
   private isUniqueViolation(error: unknown) { return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'; }
-  private isSerializationFailure(error: unknown) { return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034'; }
+  /** Two partners joining each other at once can also deadlock (40P01), which Prisma reports without a code. */
+  private isSerializationFailure(error: unknown) {
+    return (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034')
+      || (error instanceof Prisma.PrismaClientUnknownRequestError && error.message.includes('40P01'));
+  }
 }
